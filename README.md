@@ -11,6 +11,11 @@ If you want to support continued development:
 
 ---
 
+<br> Created a group for project discussion and updates for [TheHive](https://smp6.simplex.im/g#P0bpeaIoJEgvkkqAxxw7ahs2PkxudgcFECd80eNKiz0) on Simplex Chat [![Simplex Chat](https://avatars.githubusercontent.com/u/59927747?s=18&v=4)](https://simplex.chat/) available in [the official directory](https://simplex.chat/directory/#q=thehive)
+<br> you can via the client, join the group via the link above or search for it via the [bot](https://smp4.simplex.im/a#lXUjJW5vHYQzoLYgmi8GbxkGP41_kjefFvBrdwg-0Ok)
+
+---
+
 # TheHive
 
 **A sovereign intelligence that governs itself, runs locally, and proves what it knows.**
