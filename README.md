@@ -1,4 +1,4 @@
-<h1 align="center">🐝 TheHive</h1>
+<h1 align="center"><img width="1200" src="https://github.com/AncientMystic/TheHive/blob/main/images/Golden%20Hive%20Sovereign%20Emblem.png"></h1>
 
 <p align="center">
   <b>A sovereign intelligence that governs itself, runs locally, and proves what it knows.</b>
