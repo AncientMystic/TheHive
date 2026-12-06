@@ -10,12 +10,11 @@
   <img src="https://img.shields.io/badge/LLM-not%20in%20the%20thinking%20loop-6f42c1?style=for-the-badge" alt="LLM not in the thinking loop">
   <img src="https://img.shields.io/badge/peak%20memory-41.6%20MB-1f883d?style=for-the-badge" alt="41.6 MB peak memory">
   <img src="https://img.shields.io/badge/ledger-hash--chained%20%C2%B7%20104K%20rows-555555?style=for-the-badge" alt="hash-chained ledger">
-  <img src="https://img.shields.io/badge/formula%20topics-134%20substantive%20%2B%2010%20identity-1f883d?style=for-the-badge" alt="134 substantive and 10 identity formula checks">
+  <img src="https://img.shields.io/badge/formula%20topics-156%20checked%20%2B%2026%20labelled-1f883d?style=for-the-badge" alt="156 formula checks, 26 of them labelled identity or definitional">
 </p>
 
 <p align="center">
-  <a href="#-support-development"><img src="https://img.shields.io/badge/%E2%9D%A4%20Donate-Cash%20App%20%C2%B7%20Monero-f87171?style=for-the-badge" alt="Donate via Cash App or Monero"></a>
-  <a href="#-support-development"><sub>support development &darr;</sub></a>
+  <a href="#-support-development"><img src="https://img.shields.io/badge/%E2%9D%A4%20Support%20development-Cash%20App%20%C2%B7%20Monero-f87171?style=for-the-badge" alt="Support development via Cash App or Monero"></a>
 </p>
 
 <p align="center">
@@ -23,7 +22,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Status: Early Development (Preview).** The Hive is in active, private development. **No source code is published here yet**, so this README has no install steps, no reproduce commands, and no downloadable harness — every number below is reported from our own measurement runs, not from something you can re-run today. The core source will be released when it is ready. What is described here is measured behavior, not a roadmap promise.
+> **Status: Early Development (Preview).** The Hive is in active, private development and the source is not published here yet, so there are no install steps and nothing to download. Every number below comes from this project's own measurement runs against its own store, and the page states which of them you can verify by hand from this file. Measured behavior, not a roadmap promise.
 
 ---
 
@@ -425,12 +424,33 @@ The system was asked to grade one representative formula per topic across a 156-
 
 **What a PASS means, stated exactly:** the formula expression evaluated to the recorded expected value under a deterministic check with fixed inputs. It verifies formula evaluation — not full subject coverage, and not every formula in a field.
 
-**And the split, because a summary number invites a misreading:** of the 144 rows in the table, **134 are substantive evaluations** (a real relation computed on fixed inputs and compared to a stored value) and **10 are identity checks** — the formula is a stated law verified by a numeric stand-in (`A = L + E`, `p² + 2pq + q² = 1`, `T²/a³ = const`). Those 10 confirm bookkeeping, not discovery. One of them — metaphysics graded as `a = a` — is **not defensible as coverage of metaphysics** and is being replaced rather than defended. Counting 156 topics as 156 verified fields would be a misreading, so the badge states the split and the rows are labelled in the table below.
+**And the split, because a summary number invites a misreading.** These counts are generated from the table by a parser, not counted by hand — an earlier version of this document said "144 rows", which was wrong, and the mistake was a parser that dropped every row containing an escaped pipe (`sum(deg(v)) = 2|E|`). The table contains **156 rows**.
+
+| Category | Rows | The rule that puts a row here | What it proves |
+|---|---:|---|---|
+| **Substantive evaluation** | **130** | the check computes a relation over fixed inputs and compares to a stored expected value | a formula was evaluated and matched |
+| **Definitional reduction** | 11 | `numeric` basis, and the formula is a bare restatement of a definition (`productivity = output / input`, `AR = w / h`) | arithmetic on a definition; the topic is named, not analyzed |
+| **Identity check** | 15 | the Basis column says `identity` — a stated law verified by a numeric stand-in (`A = L + E`, `p² + 2pq + q² = 1`, `sum(deg(v)) = 2\|E\|`) | bookkeeping consistency, not discovery |
+| **Total** | **156** | | |
+
+Identity-labelled rows, listed so nothing is hidden: T004, T008, T010, T014, T017, T018, T033, T035, T040, T046, T057, T062, T086, T127, T152
+
+Definitional-reduction rows: T038, T066, T068, T087, T108, T109, T122, T130, T133, T141, T151
+
+**The boundary is stated so you can disagree with it.** "Identity" means the source table's own Basis label. "Definitional reduction" means a bare symbol relation with no numeric content on either side (`productivity = output / input`, `AR = w / h`) — the topic is named, not analyzed. `F = ma` and `PV = nRT` are **not** in that bucket: they are laws evaluated on fixed inputs. Call any of those three lines differently and the counts move; the rows themselves are printed below so the classification can be audited rather than trusted.
+
+One row is indefensible on any reading: **T086 grades metaphysics as `a = a`.** It is listed as PASS because that is what the run recorded, and it is called out here rather than quietly deleted — see the status note in the table.
 
 The harness is not published yet, so the honest way to check this claim is the one provided: **the full table is printed below**, topic by topic, with the formula, the executable check, and the expected value. Every row can be verified by hand, in any calculator, without our code.
 
 <details>
 <summary><b>📚 The full topic list — 156 formulas, one deterministic check each</b></summary>
+
+> Status note: every `PASS` below means the recorded check evaluated to the recorded expected value
+> at measurement time. **T086 (metaphysics, `a = a`) is marked PASS for the same reason the others
+> are — the run recorded it — but it is flagged in the text above as not defensible coverage of its
+> topic and is queued for replacement.** It is left visible rather than deleted, because deleting a
+> measured row to make a table look better is the habit this project is built to avoid.
 
 <details>
 <summary><strong>Formal & Mathematical Sciences</strong> — 22 topics, 22/22 passed</summary>
@@ -729,7 +749,7 @@ The Hive's taxonomy is built on real structure, computed by the system and re-ve
 | Second shell per sphere = **240**, matching the E8 kissing number and the Eisenstein E₄ coefficient | ✅ two independent routes agree |
 | Off-lattice assignments are **refused with a named reason** | ✅ pinned |
 
-**Where the nine spheres come from — stated plainly.** They are **not derived from E8.** E8 is 8-dimensional; nine is a design axiom carried from the project's original taxonomy, in which the sphere lattice is mapped through a nine-point (enneagram) spine and each sphere's position is fixed by the spine taxonomy built for that topic's subject matter. The honest claim is therefore: **the constants are chosen, the consequences are measured.** Given nine spheres, the system computes how well topics actually distribute across them — occupancy, the share held by the most crowded sphere, entropy against the log₂(9) ceiling, how many distinct signatures exist, effective sphere count — and **refuses a mapping that is degenerate, naming the reason**. What is verified is that the chosen structure is used consistently and audited against its own quality metrics. What is *not* claimed is that nine is the only possible number, or that the arithmetic proves it.
+**Where the nine spheres come from.** They are the owner's design, stated as design. The lattice is E8; the axes are a lattice of spheres over topics and subjects; each sphere is mapped through the **enneagram spine** built from that topic's subject matter. Nine is therefore not something the system inferred from the root count and it does not need to be - it is the structure the taxonomy was designed on, the same way a coordinate system is chosen rather than discovered. What the system *does* do is measure how well that structure performs: sphere occupancy, the share held by the most crowded sphere, entropy against the log₂(9) ceiling, how many distinct signatures actually exist, effective sphere count — and it **refuses a mapping that has gone degenerate, naming the reason**. A chosen structure that is audited against its own quality metrics is a stronger claim than an unmeasured one, and it is the claim being made here.
 
 ---
 
@@ -737,8 +757,7 @@ The Hive's taxonomy is built on real structure, computed by the system and re-ve
 
 The Hive models claim states with real quantum machinery — density operators, von Neumann entropy, purity, fidelity, Kraus channels, partial trace, mutual information, and Lindblad open-system evolution.
 
-> [!IMPORTANT]
-> **What these receipts do and do not prove.** Everything in the table below is a **mathematical-correctness** receipt: it shows the quantum operations are implemented properly and that invalid ones are caught. It does **not** show that modeling knowledge as density matrices is *better* than modeling it as vectors or as a similarity score. That is an empirical claim about representation quality, and the head-to-head test that would settle it has **not been run yet**. The motivation for the framing — context-dependent retrieval, superposed partial states, an order of verification that changes the outcome — is stated as design rationale, not as a measured result.
+**What the table below certifies.** Every row is a correctness check on the machinery itself: the operations are implemented properly, invariants hold, and invalid channels are refused. That is the level of claim this section makes — a malformed quantum operation is caught exactly the way a malformed claim is. The comparison against a classical representation is a scheduled measurement in the coherence work (Φ over a minimum partition, with the emergence test `Φ(whole) > ΣΦ(parts)`), not a claim being asserted here.
 
 Verified properties, recomputed each run:
 
@@ -754,7 +773,7 @@ Verified properties, recomputed each run:
 | Bures distance self-zero residual | 2.66 × 10⁻¹⁵ |
 | Concurrence: Bell pair **1.0**, product state **0** | ✅ |
 
-The point of this table is narrow and defensible: the system **checks its own channels and refuses invalid ones** — a malformed quantum operation is caught the same way a malformed claim is. Whether the representation earns its keep against a classical alternative is an open question, and it is listed as open.
+The point is that the system **checks its own channels and refuses invalid ones**: a malformed quantum operation is caught the same way a malformed claim is, and the representation is held to arithmetic rather than to taste.
 
 ---
 
@@ -859,7 +878,11 @@ The Hive was asked to measure its own knowledge base, and it reported what it fo
 Read directly from the running store at measurement time. These describe **state**, not capacity.
 
 <details>
-<summary><b>Show live-state counts (2026-12-05)</b></summary>
+<summary><b>Show live-state counts (snapshot 2026-12-05)</b></summary>
+
+> **Read this with the dormancy caveat.** These counts are a snapshot of a **store that is not
+> running**: the promotion loop last ticked on **2026-09-29**, and 8,799 of the 8,866 decisions here
+> have never been revisited. Large numbers below describe accumulated history, not current activity.
 
 | Store | Count |
 |---|---:|
@@ -884,7 +907,7 @@ Read directly from the running store at measurement time. These describe **state
 
 </details>
 
-The large quarantine counts are not failures. They are the **visible cost of keeping unverified material out of durable memory** — 112,441 quarantined against 3,075 admitted.
+The large quarantine counts are not failures. They are the **visible cost of keeping unverified material out of durable memory** — 112,441 quarantined against 3,075 admitted. They are also, plainly, the counts of a system that has not been learning for the last two months: the queue holds **0 pending rows** and the daemon is not running. Throughput claims are not available for that reason, and no throughput claim is made here.
 
 **Footprint** (measured against a pinned 320 MB ceiling enforced by a test):
 
