@@ -143,32 +143,38 @@ The result is a system that slowly and safely accumulates knowledge it can **sho
 
 ## 🏛️ How it works
 
-```mermaid
-flowchart TD
-    W["13 WORKER CLASSES<br/>math · code · physics · quantum · esoteric · algorithms<br/>scout · strategy · ui · research · sovereign · general · oracle<br/>A WORKER CANNOT WRITE A FACT"]
-    Q["QUEUE - a sieve, not a conveyor belt<br/>exact duplicates · resolved-window repeats · content hashes · paraphrase net<br/>duplicates reinforce the original instead of inflating the count"]
-    V["VERIFIERS<br/>executable lane: run the check<br/>corroboration lane: independent sourcing"]
-    J["THE QUEEN - the constitutional boundary<br/>independent re-verification + justification calculus<br/>provenance · category · checkability · agreement minus conflict · redundancy"]
-    M["DURABLE MEMORY - local SQLite, one file per concern<br/>facts · provenance · epistemic class · lineage index<br/>hash-chained append-only LEDGER · rollback snapshots"]
-    H["HELD / PARKED / REJECTED<br/>visible, with a stated reason, recheck scheduled"]
-    L["THE LOOP<br/>curiosity · sleep abstraction · self-repair · chain audit · cold-case recheck"]
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-pipeline.gif" width="1180" alt="Animated diagram: workers propose, the queue sieves, verifiers run the check, the queen justifies, only justified claims reach the hash-chained ledger, held material is re-examined, and memory feeds the next tick">
+</p>
 
-    W -- "proposes: reads, computes, probes, splits tasks, delegates" --> Q
-    Q --> V
-    V --> J
-    J -- "passes the gates" --> M
-    J -- "fails or waits" --> H
-    H -. "re-examined later" .-> V
-    M --> L
-    L -. "next tick" .-> W
+<p align="center">
+  <sub>
+    <b>1.</b> workers propose &nbsp;·&nbsp; <b>2.</b> the queue sieves &nbsp;·&nbsp; <b>3.</b> verifiers run the check &nbsp;·&nbsp; <b>4.</b> the queen justifies &nbsp;·&nbsp; <b>5.</b> only justified claims reach the ledger &nbsp;·&nbsp; <b>↺</b> held material is re-examined, and memory drives the next tick
+  </sub>
+</p>
 
-    classDef queen fill:#1f6feb,stroke:#0b2e59,color:#fff,font-weight:bold
-    classDef store fill:#1f883d,stroke:#0b3d1c,color:#fff
-    classDef hold fill:#8b5cf6,stroke:#3b1d63,color:#fff
-    class J queen
-    class M store
-    class H hold
-```
+<details>
+<summary><b>Static version + what each stage actually is</b></summary>
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-pipeline.png" width="1180" alt="Static pipeline diagram">
+</p>
+
+| Stage | What happens there | What it is not allowed to do |
+|---|---|---|
+| **Workers** (13 classes) | read, compute, probe, split a task, delegate pieces | **write a fact** |
+| **Queue** | exact-duplicate net, resolved-window repeats, content hashes, paraphrase net | let the same idea inflate the count |
+| **Verifiers** | run the executable check; assess sourcing for what cannot be executed | accept a claim on confidence alone |
+| **The queen** | independent re-verification, then the justification posterior against a derived threshold | promote without a stated reason |
+| **Memory** | facts plus provenance, epistemic class, lineage index, in a hash-chained append-only ledger with rollback snapshots | delete history |
+| **Held / parked** | visible, with a reason, scheduled for re-examination | be silently discarded |
+| **The loop** | curiosity, sleep abstraction, self-repair, chain audit, cold-case recheck | run unlogged |
+
+</details>
+
+> [!NOTE]
+> The animation is a **figure**, not a measurement. Every gate it shows is evaluated separately in the results below, and the two feedback paths are the behaviour that separates this from a pipeline that throws its rejects away: held material comes back to the verifiers, and durable memory decides what the next tick investigates.
+
 
 > [!NOTE]
 > Rendering as text instead? The same pipeline, in plain form:
