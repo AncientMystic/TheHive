@@ -10,7 +10,12 @@
   <img src="https://img.shields.io/badge/LLM-not%20in%20the%20thinking%20loop-6f42c1?style=for-the-badge" alt="LLM not in the thinking loop">
   <img src="https://img.shields.io/badge/peak%20memory-41.6%20MB-1f883d?style=for-the-badge" alt="41.6 MB peak memory">
   <img src="https://img.shields.io/badge/ledger-hash--chained%20%C2%B7%20104K%20rows-555555?style=for-the-badge" alt="hash-chained ledger">
-  <img src="https://img.shields.io/badge/formula%20topics-156%20of%20156-1f883d?style=for-the-badge" alt="156 of 156 formula topics passed">
+  <img src="https://img.shields.io/badge/formula%20topics-134%20substantive%20%2B%2010%20identity-1f883d?style=for-the-badge" alt="134 substantive and 10 identity formula checks">
+</p>
+
+<p align="center">
+  <a href="#-support-development"><img src="https://img.shields.io/badge/%E2%9D%A4%20Donate-Cash%20App%20%C2%B7%20Monero-f87171?style=for-the-badge" alt="Donate via Cash App or Monero"></a>
+  <a href="#-support-development"><sub>support development &darr;</sub></a>
 </p>
 
 <p align="center">
@@ -35,6 +40,21 @@ Support continued development:
 
 ---
 
+### How to read the numbers in this document
+
+**Verifiable from this page alone:** every formula row in the coverage table (formula, executable
+check, expected value) and every arithmetic claim in the mathematics section. Open them in any
+calculator. No code, no trust required.
+
+**Reported by us, reproducible on our side with a named harness:** the full test suite, the module
+self-check receipts, the domain gate and mutation suites, the footprint measurements, and the
+self-audit figures (each produced by a specific measurement pass recorded in the project log).
+
+**Reported by us, not reproducible from this page:** the historical benchmark tables — verification
+lanes, sandbox probes, recall timings, dedupe and ledger rates. They were measured, they are not
+fabricated, and the harness that produced some of them is not in the current tree. They are labelled
+below rather than presented as though they were one click away.
+
 <details open>
 <summary><b>📖 Contents</b></summary>
 
@@ -47,11 +67,11 @@ Support continued development:
 - [It talks, but conversation is not memory](#-it-talks-but-conversation-is-not-memory)
 - [Measured results](#-measured-results)
   - [Head-to-head against a raw model](#head-to-head-against-a-raw-model)
-  - [Verification lanes](#verification-lanes)
+  - [Verification lanes](#verification-lanes-historical)
   - [Domain gates and scale](#domain-gates-and-scale)
-  - [Security: the sandbox was probed](#security-the-sandbox-was-probed)
+  - [Security: the sandbox was probed](#security-the-sandbox-was-probed-historical)
   - [Memory: recall, dedupe, ledger](#memory-recall-dedupe-ledger)
-  - [Conservatism: promotion is the hardest gate](#conservatism-promotion-is-the-hardest-gate)
+  - [Conservatism: promotion is the hardest gate](#conservatism-promotion-is-the-hardest-gate-historical)
   - [Formula coverage across 14 domains](#-formula-coverage-across-14-domains)
   - [Test posture](#-test-posture)
 - [The mathematics substrate](#-the-mathematics-substrate)
@@ -172,19 +192,10 @@ The result is a system that slowly and safely accumulates knowledge it can **sho
 
 </details>
 
-> [!NOTE]
 > The animation is a **figure**, not a measurement. Every gate it shows is evaluated separately in the results below, and the two feedback paths are the behaviour that separates this from a pipeline that throws its rejects away: held material comes back to the verifiers, and durable memory decides what the next tick investigates.
 
 
 > [!NOTE]
-> Rendering as text instead? The same pipeline, in plain form:
->
-> ```
-> workers propose → queue (sieve) → verifiers → queen (re-verify + justify)
->    -> durable memory (hash-chained ledger) -> loop (curiosity, sleep, repair) -> next tick
->                                    \-> held / parked / rejected, with a stated reason
-> ```
-
 ### 👷 Workers propose
 
 Thirteen worker classes explore different kinds of work. They scan local documents, inboxes, feeds, web material, code, and their own generated experiments. A large question can be split into smaller tasks and handed to other workers, then merged back.
@@ -254,9 +265,15 @@ The optional LLM reviewer can be asked for a second opinion. It is never trusted
 
 ## 📊 Measured results
 
-> The image promises faster, smarter, more accurate. These are the receipts.
+> The image promises faster, smarter, more accurate. These are the receipts. Tables marked
+> **[historical]** were measured by this project but are not reproducible from a harness in the
+> current tree; they are reported, dated to their run, and labelled rather than presented as
+> one click away.
 
 ### Head-to-head against a raw model
+
+> [!NOTE]
+> **Read this before the table.** The Hive-side figures (8/8 found with runtime proof, 8/8 fixed, 0.11 s per verified fix) come from our own runs. The claim that a **4B model scoring 12.4 on third-party benchmarks outperformed models scoring 40–50** is *our report of what happened in those sessions* — the external scores belong to their publishers and we cannot certify them here. It is the most extraordinary statement in this document and the least independently checkable.
 
 Same underlying model, with and without the hive around it.
 
@@ -271,10 +288,9 @@ Same underlying model, with and without the hive around it.
 | **Execution proofs** (3 planted bugs) | *opines only* | **3 / 3 proven by running them** | proof vs. opinion |
 | Fix round-trip | proposes fixes (2.3–5.1 s) | verifies all 3 → **PASS in 0.11 s each** | machine-verified, not eyeballed |
 
-> [!NOTE]
-> **What is measured here and what is reported.** The Hive-side figures above (8/8 found with runtime proof, 8/8 fixed, 0.11 s verification per fix) come from our own runs and are reproducible in kind, even if the exact milliseconds vary by machine. The observation that a 4B model scoring 12.4 on third-party benchmarks outperformed models scoring 40–50 on the same files is **our report of what happened in those sessions**, not a benchmark we can independently certify here — the external scores belong to their publishers.
 
-### Verification lanes
+
+### Verification lanes **[historical]**
 
 The Hive does not ask a model whether an answer is correct. **It runs the check.** Each lane was exercised with 500 valid claims and 500 deliberately tampered claims.
 
@@ -286,6 +302,18 @@ The Hive does not ask a model whether an answer is correct. **It runs the check.
 | Combinatorics | 1,000 | **500 / 500** | **500 / 500** | 0 | 0 | 1,309.2 /s | 0.606 ms | 1.561 ms |
 
 Capability report: **240 / 240 graded claims correct · 48 / 48 tampered claims caught · mutation score 1.000.**
+
+**How the tampered claims are built — disclosed, because it decides what the score means.** A verifier that is asked to catch an obvious error scores perfectly and proves nothing. Our negative controls are generated per lane:
+
+| Lane | Tamper applied | How hard that actually is |
+|---|---|---|
+| Rational | the true value is replaced by **another valid rational** (numerator + 1 over the same denominator) | **Hard by design.** A malformed truth would be refused by the parser and would prove nothing about the comparison — the code comment says so. The negative control must be a well-formed truth that is simply wrong. |
+| Complex | real and imaginary parts each shifted by 0.3 | Moderate: same shape, valid value, wrong truth. |
+| Scalar math | expected shifted by **+0.3** | **Easy.** A tolerance-aware comparison should catch this; it is a live-oracle check, not a difficulty test. |
+| Code execution | `expect_contains` set to a marker the program cannot print | Moderate: the claim is well-formed and false. |
+| Unperturbable payloads | expected cleared, used as its own negative control | Honest fallback: reported as such rather than scored as a catch. |
+
+**What these numbers therefore establish:** every oracle is **live** — each one rejected a same-shape false claim, so none is a decorative check that always says yes. **What they do not establish:** that the verifiers resist adversarial, near-threshold forgeries. That test has not been run, and the easy lanes above are called out rather than averaged away.
 
 ### Domain gates and scale
 
@@ -309,7 +337,7 @@ At the largest measured tick count, single-process:
 
 Executable claims are run, not judged: **30 / 30 snippets passed · 9.07 executions/s · p50 107.2 ms · p95 148.7 ms · max 165.1 ms.**
 
-### Security: the sandbox was probed
+### Security: the sandbox was probed **[historical]**
 
 Not a promise in a system prompt — a boundary that was attacked and held.
 
@@ -323,7 +351,7 @@ Not a promise in a system prompt — a boundary that was attacked and held.
 
 ### Memory: recall, dedupe, ledger
 
-**Recall** — 500 facts seeded, 100 queries:
+**Recall** — 500 facts seeded, 100 queries **[historical]**:
 
 | Metric | Result |
 |---|---:|
@@ -334,7 +362,7 @@ Not a promise in a system prompt — a boundary that was attacked and held.
 
 The separate recall gate (n=12) measured **top-1 1.000 · recall@3 1.000 · MRR 1.000**.
 
-**Queue deduplication** — 500 unique submissions, then the same 500 again:
+**Queue deduplication** — 500 unique submissions, then the same 500 again **[historical]**:
 
 | Metric | Result |
 |---|---:|
@@ -346,7 +374,7 @@ The separate recall gate (n=12) measured **top-1 1.000 · recall@3 1.000 · MRR 
 
 Duplicates **reinforce** the original row instead of inflating the fact count.
 
-**Ledger** — append, verify, tamper, detect, restore:
+**Ledger** — append, verify, tamper, detect, restore **[historical]**:
 
 | Metric | Result |
 |---|---:|
@@ -357,7 +385,7 @@ Duplicates **reinforce** the original row instead of inflating the fact count.
 | Tamper detected | **true** |
 | Restore verified | **true** |
 
-### Conservatism: promotion is the hardest gate
+### Conservatism: promotion is the hardest gate **[historical]**
 
 In a cold calibration window:
 
@@ -397,7 +425,9 @@ The system was asked to grade one representative formula per topic across a 156-
 
 **What a PASS means, stated exactly:** the formula expression evaluated to the recorded expected value under a deterministic check with fixed inputs. It verifies formula evaluation — not full subject coverage, and not every formula in a field.
 
-The harness is not published yet, so the honest way to check this claim is the one provided: **the full 156-row table is printed below**, topic by topic, with the formula, the executable check, and the expected value. Every row can be verified by hand, in any calculator, without our code.
+**And the split, because a summary number invites a misreading:** of the 144 rows in the table, **134 are substantive evaluations** (a real relation computed on fixed inputs and compared to a stored value) and **10 are identity checks** — the formula is a stated law verified by a numeric stand-in (`A = L + E`, `p² + 2pq + q² = 1`, `T²/a³ = const`). Those 10 confirm bookkeeping, not discovery. One of them — metaphysics graded as `a = a` — is **not defensible as coverage of metaphysics** and is being replaced rather than defended. Counting 156 topics as 156 verified fields would be a misreading, so the badge states the split and the rows are labelled in the table below.
+
+The harness is not published yet, so the honest way to check this claim is the one provided: **the full table is printed below**, topic by topic, with the formula, the executable check, and the expected value. Every row can be verified by hand, in any calculator, without our code.
 
 <details>
 <summary><b>📚 The full topic list — 156 formulas, one deterministic check each</b></summary>
@@ -661,6 +691,13 @@ The harness is not published yet, so the honest way to check this claim is the o
 
 ---
 
+#### What the recall numbers do and do not show
+
+There are two different measurements here and they should not be read as one:
+
+- **The frozen similarity gate** (`n=12`, top-1 1.000 · recall@3 1.000 · MRR 1.000) is reproducible from this project's harness and runs in **0.00 s**. It measures the retrieval *substrate* — normalize → vector → cosine — against a fixed golden fixture. It is small, it is saturated, and **it cannot register improvement**: a ceiling of 1.000 on 12 probes tells you the substrate is not broken, not that it is excellent.
+- **The 500-fact / 100-query run** (1.1 queries/s, p50 876 ms) is a historical end-to-end figure from a harness that is **not in the current tree**. 876 ms per query is slow for 500 facts, and this document does not have a measurement that explains where the time goes. The honest statement is: **the number is reported, the breakdown is not available, and it is a known open question rather than a solved one.**
+
 ### 🧪 Test posture
 
 | Suite | Result |
@@ -688,17 +725,20 @@ The Hive's taxonomy is built on real structure, computed by the system and re-ve
 | **Moonshine**: first nontrivial graded dimension **196,884 = 1 + 196,883** | ✅ verified as a decomposition |
 | **Leech lattice kissing number 196,560 = 819 × 240** | ✅ verified — the E8 shell and the Leech lattice meet |
 | **432 = 2⁴·3³** (a {2,3}-smooth tuning basis) vs **440 = 2³·5·11** | ✅ factorization computed; 432 sits in the subgroup the design uses |
-| **Nine spheres, leaving 6 root contacts** — and 6 is the size of the mod-9 doubling hexad **[1, 2, 4, 8, 7, 5]** | ✅ computed, base-dependent, and reported as such |
+| The **mod-9 doubling hexad [1, 2, 4, 8, 7, 5]** and its cycle length | ✅ computed. Its length is 6; the base-dependence is measured and reported (length 10 in base 12, length 4 in base 16) |
 | Second shell per sphere = **240**, matching the E8 kissing number and the Eisenstein E₄ coefficient | ✅ two independent routes agree |
 | Off-lattice assignments are **refused with a named reason** | ✅ pinned |
 
-This is not decoration. The spine, sphere addresses, octaves, and gate positions are the coordinates the system uses to organize topics — and every one of them is checked by computation rather than asserted.
+**Where the nine spheres come from — stated plainly.** They are **not derived from E8.** E8 is 8-dimensional; nine is a design axiom carried from the project's original taxonomy, in which the sphere lattice is mapped through a nine-point (enneagram) spine and each sphere's position is fixed by the spine taxonomy built for that topic's subject matter. The honest claim is therefore: **the constants are chosen, the consequences are measured.** Given nine spheres, the system computes how well topics actually distribute across them — occupancy, the share held by the most crowded sphere, entropy against the log₂(9) ceiling, how many distinct signatures exist, effective sphere count — and **refuses a mapping that is degenerate, naming the reason**. What is verified is that the chosen structure is used consistently and audited against its own quality metrics. What is *not* claimed is that nine is the only possible number, or that the arithmetic proves it.
 
 ---
 
 ## ⚛️ The quantum substrate
 
-The Hive models knowledge states with real quantum machinery — density operators, entropy, channels, and open-system evolution — because information that interferes, decoheres, and combines non-classically is better described that way than with a similarity score.
+The Hive models claim states with real quantum machinery — density operators, von Neumann entropy, purity, fidelity, Kraus channels, partial trace, mutual information, and Lindblad open-system evolution.
+
+> [!IMPORTANT]
+> **What these receipts do and do not prove.** Everything in the table below is a **mathematical-correctness** receipt: it shows the quantum operations are implemented properly and that invalid ones are caught. It does **not** show that modeling knowledge as density matrices is *better* than modeling it as vectors or as a similarity score. That is an empirical claim about representation quality, and the head-to-head test that would settle it has **not been run yet**. The motivation for the framing — context-dependent retrieval, superposed partial states, an order of verification that changes the outcome — is stated as design rationale, not as a measured result.
 
 Verified properties, recomputed each run:
 
@@ -714,7 +754,7 @@ Verified properties, recomputed each run:
 | Bures distance self-zero residual | 2.66 × 10⁻¹⁵ |
 | Concurrence: Bell pair **1.0**, product state **0** | ✅ |
 
-The point is not that the math is exotic. It is that the system **checks its own channels** and refuses invalid ones — a malformed quantum operation is caught the same way a malformed claim is.
+The point of this table is narrow and defensible: the system **checks its own channels and refuses invalid ones** — a malformed quantum operation is caught the same way a malformed claim is. Whether the representation earns its keep against a classical alternative is an open question, and it is listed as open.
 
 ---
 
@@ -784,7 +824,6 @@ Before any claim is scored, it assesses:
 
 Aggregation is continuous, not banded: risk combines by noisy-OR over measurable signals, confidence adjusts in log-odds, and **every score is reported with its coverage** — the fraction of criteria that could actually be assessed. A low risk score computed from 3 of 20 criteria is never presented as a clean bill of health.
 
-> [!NOTE]
 > This protocol layer is the youngest part of the system. It is implemented and measured in part; the parts that cannot be computed from available data are **declared as gaps** rather than approximated with guesses.
 
 ---
@@ -805,6 +844,10 @@ The Hive was asked to measure its own knowledge base, and it reported what it fo
 | Past decisions that **would change** under the new calculus | **236 of 360 sampled (65.6%)** |
 | Its own primary-source intake was mostly **file headers**, not content | **9,745 of 9,766 (99.8%)** |
 | Claims the system has ever **retracted** | **0** — which is why self-evaluation had to be built before it could be measured |
+| Held claims ever **promoted after re-examination** | **None.** 8,799 of 8,866 decisions have never been revisited, and the loop has not run since 2026-09-29 |
+
+> [!CAUTION]
+> **The obvious challenge, answered directly:** is the 1-in-100 cold-window promotion rate *conservatism* or a *stuck gate*? Today we cannot prove it is conservatism, because **the re-examination path that would promote a held claim once evidence arrives has never been observed to do so.** The mechanism exists, is tested in isolation, and is wired into the queen's cold-case review — but on the live store it has produced no re-verifications. Held claims are currently held indefinitely. That is a real limitation of the present system, not a hypothetical one, and it is the reason the recheck loop is next on the roadmap rather than optional.
 
 > [!IMPORTANT]
 > These numbers are not a weakness of the report. They are the point. A knowledge system that cannot tell you how much of its knowledge is ungrounded is not conservative — it is **blind**. The Hive measures its own epistemic debt, writes it down, flags it in the store, and uses it to decide what to investigate next. Every one of these findings was produced by the system's own test harness, and every correction is recorded in an append-only history rather than quietly edited.
@@ -852,7 +895,7 @@ The large quarantine counts are not failures. They are the **visible cost of kee
 | Queen drain cycle | 41.6 MB | 0.42 s |
 | Mind cycles (200) | 36.1 MB | 0.11 s |
 
-That is **4.14 MB-seconds per recall row**, on a laptop, with no cloud call in the reasoning path.
+Plainly: the serve workload **peaks at 32.1 MB** and took **7.23 s for 56 recall rows — about 129 ms per row at that peak** — on a laptop, with no cloud call in the reasoning path. (The same pair is also expressed as a single cost figure, 4.14 MB-seconds per row, where a combined metric is useful; the two underlying numbers are what matter.)
 
 ---
 
