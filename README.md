@@ -1,209 +1,226 @@
-<img width="1200" src="https://github.com/AncientMystic/TheHive/blob/main/images/TheHive.jpg">
+<h1 align="center">🐝 TheHive</h1>
+
+<p align="center">
+  <b>A sovereign intelligence that governs itself, runs locally, and proves what it knows.</b>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/tests-1708%20passing%20%C2%B7%200%20failing-2ea44f?style=for-the-badge" alt="1708 tests passing, 0 failing">
+  <img src="https://img.shields.io/badge/runtime-local_first-0e7490?style=for-the-badge" alt="local first runtime">
+  <img src="https://img.shields.io/badge/LLM-not%20in%20the%20thinking%20loop-6f42c1?style=for-the-badge" alt="LLM not in the thinking loop">
+  <img src="https://img.shields.io/badge/peak%20memory-41.6%20MB-1f883d?style=for-the-badge" alt="41.6 MB peak memory">
+  <img src="https://img.shields.io/badge/ledger-hash--chained%20%C2%B7%20104K%20rows-555555?style=for-the-badge" alt="hash-chained ledger">
+  <img src="https://img.shields.io/badge/formula%20topics-156%20of%20156-1f883d?style=for-the-badge" alt="156 of 156 formula topics passed">
+</p>
+
+<p align="center">
+  <b>Local.</b> · <b>Private.</b> · <b>Transparent.</b> · <b>Self-auditing.</b> · <b>Early access.</b>
+</p>
+
+> [!IMPORTANT]
+> **Status: Early Development (Preview).** The Hive is in active, private development. **No source code is published here yet**, so this README has no install steps, no reproduce commands, and no downloadable harness — every number below is reported from our own measurement runs, not from something you can re-run today. The core source will be released when it is ready. What is described here is measured behavior, not a roadmap promise.
 
 ---
 
-## Support development
+## 💛 Support development
 
-If you want to support continued development:
+Support continued development:
 
 - **Cash App:** `$AncientMystic144`
 - **Monero (XMR):** `44FeV38E1xVV87EaynuNkxcBpmi2G5kSE5n1wPSYjezD87MwsPckBs7SvwJmTRJ15rA3TDYSLPTpY7jyzdVTu9Sv9mtoHpi`
 
 ---
 
-<br> Created a group for project discussion and updates for [TheHive](https://smp6.simplex.im/g#P0bpeaIoJEgvkkqAxxw7ahs2PkxudgcFECd80eNKiz0) on Simplex Chat [![Simplex Chat](https://avatars.githubusercontent.com/u/59927747?s=18&v=4)](https://simplex.chat/) available in [the official directory](https://simplex.chat/directory/#q=thehive)
-<br> you can via the client, join the group via the link above or search for it via the [bot](https://smp4.simplex.im/a#lXUjJW5vHYQzoLYgmi8GbxkGP41_kjefFvBrdwg-0Ok)
+<img width="1200" src="https://github.com/AncientMystic/TheHive/blob/main/images/TheHive.jpg">
 
 ---
 
-# TheHive
+<details open>
+<summary><b>📖 Contents</b></summary>
 
-**A sovereign intelligence that governs itself, runs locally, and proves what it knows.**
+- [The one-paragraph version](#-the-one-paragraph-version)
+- [Why TheHive exists](#-why-thehive-exists)
+- [What the Hive is](#-what-the-hive-is)
+- [How the Hive handles data](#-how-the-hive-handles-data)
+- [How it works](#-how-it-works)
+- [How it compounds](#-how-it-compounds)
+- [It talks, but conversation is not memory](#-it-talks-but-conversation-is-not-memory)
+- [Measured results](#-measured-results)
+  - [Head-to-head against a raw model](#head-to-head-against-a-raw-model)
+  - [Verification lanes](#verification-lanes)
+  - [Domain gates and scale](#domain-gates-and-scale)
+  - [Security: the sandbox was probed](#security-the-sandbox-was-probed)
+  - [Memory: recall, dedupe, ledger](#memory-recall-dedupe-ledger)
+  - [Conservatism: promotion is the hardest gate](#conservatism-promotion-is-the-hardest-gate)
+  - [Formula coverage across 14 domains](#-formula-coverage-across-14-domains)
+  - [Test posture](#-test-posture)
+- [The mathematics substrate](#-the-mathematics-substrate)
+- [The quantum substrate](#-the-quantum-substrate)
+- [The mind: four cognitive faculties](#-the-mind-four-cognitive-faculties)
+- [How it evaluates sources and narratives](#-how-it-evaluates-sources-and-narratives)
+- [The Hive audits itself, and publishes the bad news](#-the-hive-audits-itself-and-publishes-the-bad-news)
+- [Live state](#-live-state)
+- [Scope](#-scope)
+- [Design principles](#-design-principles)
+- [Roadmap](#-roadmap)
+- [Support development](#-support-development)
 
-TheHive is not a chatbot with a memory. It is a self-running research ecosystem: a hive of workers that explore, compute, read, and propose; a queen that verifies before she remembers; and a ledger that makes every decision traceable. It runs on local hardware, without an LLM in its thinking loop, and it treats knowledge as something earned rather than generated.
-
-> **Local. Private. Transparent. The opposite of a black box.**
->
-> Every action is logged. Every move is reversible. Every consequence is measured. Nothing is forgiven into fact. Every mistake is corrected; every error becomes a lesson.
-
-> **Status: Early Development (Preview).** The Hive is currently in active, private development. This repository serves as a public showcase of the architecture, philosophy, and early benchmark results. The core source code will be released soon. This README documents currently measured behavior.
+</details>
 
 ---
 
-## Why TheHive exists
+## 🧠 The one-paragraph version
 
-Most AI systems optimize for the next fluent answer. TheHive optimizes for the next **defensible** answer.
+TheHive talks to you in plain English, delegates real work, and answers from what it has verified — but it is not a chatbot with a memory bolted on. It is a **self-running research ecosystem**: a hive of workers that explore, compute, read, and propose; a queen that **verifies before she remembers**; and a hash-chained ledger that makes every decision auditable and reversible.
 
-That changes the architecture:
+Conversation is a **first-class interface** to the hive. It is not how the hive decides what it knows. It runs on local hardware, keeps an LLM **out of its thinking loop**, and treats knowledge as something *earned* rather than generated.
 
-- **Verification is a first-class subsystem**, not a prompt instruction.
-- **Memory is earned**, not accumulated from every conversation.
-- **Uncertainty is visible**, not smoothed away.
-- **Provenance is retained**, so a claim can be traced to the check that admitted it.
+Every action is logged. Every move is reversible. Every consequence is measured. Nothing is forgiven into fact.
+
+---
+
+## ⚡ Why TheHive exists
+
+Most AI systems optimize for the next **fluent** answer. TheHive optimizes for the next **defensible** one.
+
+That single change rewrites the architecture:
+
+- **Verification is a first-class subsystem**, not a prompt instruction. It runs code and reports a receipt.
+- **Memory is earned**, not accumulated from every conversation. Nothing enters durable memory without passing a gate.
+- **Uncertainty is visible**, not smoothed away. Unverified material stays quarantined, recheckable, and counted.
+- **Provenance is retained**, so a claim can be traced to the check that admitted it — and to the source it came from.
 - **The owner stays in control**, because a research system for one professional should not behave like a multi-tenant chatbot.
+- **Beyond the LLM wrapper**, because the thinking loop is deterministic. An LLM can be attached as an optional reviewer, and is off by default; its output still has to pass the same gates as everything else.
+- **Failure counts are published**, including counts that make the project look incomplete.
 
-The result is a system that is deliberately conservative at the point of commitment and aggressive at the point of testing.
+| Most systems | TheHive |
+|---|---|
+| Verification is a prompt instruction | **Verification is a subsystem** that runs code |
+| Memory accumulates from every conversation | **Memory is earned** through gates |
+| Uncertainty is smoothed away | **Uncertainty is visible, typed, and scheduled** |
+| Provenance is lost after generation | **Every fact carries the trail of the check that admitted it** |
+| A model's confidence is the answer | **A model proposes; a gate decides** |
+| Knowledge lives in someone else's datacenter | **Knowledge lives in local SQLite you can read** |
+| A wrong answer is retrained away | **A wrong answer becomes a logged, replayable episode** |
+| Failure counts are hidden | **Failure counts are published** |
 
----
-
-## Comparison at a glance
-
-| Dimension | Typical LLM chat | RAG assistant | Agent framework | Knowledge graph | TheHive |
-|---|---|---|---|---|---|
-| **Source of truth** | Model weights and prompt | Retrieved text | Tool outputs, often trusted | Curated triples | Executed checks and independent anchors |
-| **Failure mode** | Confident invention | Retrieved-but-wrong context | Cascading tool errors | Stale or incomplete graph | Refusal, hold, or quarantine |
-| **Memory** | Context window | Vector index | Session state | Graph store | Tiered facts, queue, quarantine, ledger |
-| **Taxonomy** | None | None | None | Authored schema | Manufactured and audited per domain |
-| **Learning signal** | Pretraining / fine-tuning | Retrieval updates | Prompt/tool changes | Manual edits | Episodes, credit, bandits, QD, sleep |
-| **Audit trail** | Usually none | Usually none | Logs, not proofs | Provenance varies | Hash-chained ledger with rollback snapshots |
-| **Unknowns** | Often guessed | Often filled by retrieval | Often retried | Gaps may be invisible | Declared ungradable classes, visible but inactive |
-| **Deployment** | Cloud API or local | Cloud or local | Cloud or local | Server | Local-first, no GPU required |
-| **Self-improvement** | New model release | Re-index | Prompt tuning | Manual curation | Self-scheduled curriculum + self-repair |
-| **Human role** | Prompt writer | Corpus curator | Tool integrator | Ontologist | Auditor and governor |
-
-The table is a category comparison, not a claim that every system in a category behaves the same way. The point is the default posture.
+The result is deliberately **conservative at the point of commitment** and **aggressive at the point of exploration**.
 
 ---
 
-## What the Hive is
+## 🐝 What the Hive is
 
-The Hive is a self-running learning system. a small "hive" of AI agents, supervised by one "queen." The worker agents go out and find information (from web pages, feeds, chat, local documents and their own experiments), but they're never allowed to just declare something true. Instead, they hand their findings to the queen over a queue, like interns submitting reports for review. The queen only accepts a finding if it can actually be proven: either by running it (the math works, the code passes its tests) or by checking that at least two independent sources agree.
+The Hive is a self-running learning system: a small hive of AI agents supervised by one queen. The workers go out and find information — from web pages, feeds, chat, local documents, and their own experiments — but they are never allowed to simply declare something true. They hand their findings to the queen over a queue, like interns submitting reports for review.
 
-Everything the queen accepts is written into a tamper-proof record, like a lab notebook where every page is sealed and every entry can be traced and undone. Nothing enters the book unverified, nothing hides what happened before it, and every decision is logged. On top of that, the system helps itself improve: it notices what it knows least about and goes looking for answers, it can ask an external AI for a second opinion (but only trusts that opinion after checking it), it can split a big question into small pieces handled by different workers and merge the answers back together, and it can even find and fix bugs in its own code.
+The queen accepts a finding only if it can be **justified**. Where a claim is executable, it is proven by running it: the arithmetic evaluates, the code passes its tests. Where a claim cannot be executed, it is **scored rather than counted** — the system computes a posterior from how independently sourced it really is, what kind of statement it is (measurement, projection, prescription, or operational rule), whether it can be checked by computation at all, whether earlier records agree or conflict with it, and whether it teaches the hive something it does not already know. Acceptance happens when that posterior clears a threshold **derived from the hive's own cost asymmetry**, not when a fixed number of citations shows up.
 
-The result: a system that slowly and safely accumulates knowledge it can show its work for, and can answer your questions or do tasks in plain English while it does.
+> [!NOTE]
+> An earlier version of this README described corroboration as "at least two independent sources." That rule was measured rather than assumed, and it failed: **273 of 706 sampled promotions had both "independent" anchors tracing back to one source**, and 304 had no recoverable lineage at all. The counting gate is being retired in favour of the computed justification above. Today the calculus runs on every promotion and its verdict is recorded alongside the old one, so the replacement can be judged on evidence rather than on assertion.
 
----
+Everything the queen accepts is written into a **hash-chained, append-only ledger** — a lab notebook where every entry is traceable, every change is reversible through a recorded rollback, and any edit to the record is detectable. The honest word is **tamper-evident**: a chain proves that something was altered, and the gates, snapshots, and audit passes are what make that proof useful. Nothing enters the book unverified, nothing hides what happened before it, and every decision is logged.
 
-## How the hive handles data
+On top of that, the system helps itself improve. It notices what it knows least about and goes looking for answers. It can ask an external AI for a second opinion — and only trusts that opinion after checking it. It can split a large question into small pieces handled by different workers and merge the answers back together. It can even find and fix bugs in its own code.
 
-The core idea: a system that proves what it claims. Most knowledge or classification systems work like a labeled filing cabinet — something gets sorted into a category because a person (or a model) said so. This system refuses to do that. Every claim it makes about a math problem — "this is a combinatorics question," "this answer is correct" — comes attached to an executable check: a small piece of code that, when run, either confirms the claim or fails. If something can't be verified by running it, the system doesn't pretend it can — it openly marks that item as "not yet gradable" and keeps it visible but inactive. So nothing silent slips in: the system never rehearses confidence it can't back up.
-
-The categories grow instead of being fixed. A traditional taxonomy is drawn up by an author once and then it's done — a static tree of labels. Here, the tree itself is manufactured. You hand the system a topic like "integer partitions" or "rational arithmetic," and it drafts a category structure for that topic — what the classes are, how they differ, what distinguishes them — and then it audits its own draft: does each class actually behave differently from its neighbors when probed? Can we distinguish real members from near-misses? Only structures that pass this earning process get used. This is why the system can cover "unbounded" territory: it isn't limited to whatever an author foresaw; it has a repeatable method for turning any new topic into a verified domain, using the same spine every time.
-
-Classification isn't one label — it's coordinates. A problem that passes through the system isn't filed under a single name. It gets positioned along several axes at once: which domain it belongs to, how hard it is, how novel it is relative to what's already been solved. The system keeps a map of these coordinates and tracks where it has rich, verified material and where the map is empty. That's how it decides what to work on next — and that decision isn't made by a hunch, but by a small adaptive engine that weighs uncertainty, novelty, and disagreement among different internal judges.
-
-The system also thinks about how to think — and how to heal itself. Around the classification core there's a working vocabulary of reasoning styles: worked micro-examples of how to approach proof, verification, contradiction, and uncertainty, stored so that any part of the system can borrow a proven way of thinking rather than improvising. There's also a memory of past successes and failures — what got verified, what got repaired, what fell through — kept as an append-only record so history can't be rewritten. When the system finds a bug in its own code, there's a repair lane that tries fixes and only accepts one that actually runs clean; nothing is patched in on a model's word alone.
-
-The honest summary. Think of it as a self-auditing curriculum: it invents new subject areas, demands that every section pass an executable test before students (its own internal agents) can study it, tracks not just what's known but what's confidently unknown, schedules its own review and exploration, and keeps a tamper-proof diary of every change it makes to itself. A taxonomy is a map; this project is a surveyor that manufactures the map, tests each border point before inking it, admits the blank areas, and keeps exploring the blanks.
+The result is a system that slowly and safely accumulates knowledge it can **show its work for** — and can answer your questions or carry out tasks in plain English while it does.
 
 ---
 
-## The shape of the hive
+## 🗂️ How the Hive handles data
 
-TheHive is not one model with a long prompt. It is a small society with a strict constitution.
+**Every claim carries its own check.** Most knowledge and classification systems work like a labeled filing cabinet: something gets sorted into a category because a person, or a model, said so. This system refuses to do that. Every claim it makes — "this is a combinatorics question," "this answer is correct" — arrives attached to an executable check: a small piece of code that, when run, either confirms the claim or fails. If something cannot be verified by running it, the system does not pretend otherwise. It openly marks the item as *not yet gradable* and keeps it visible but inactive. Nothing silent slips in, and the system never rehearses confidence it cannot back up.
 
-```text
-                      ┌──────────────────────────────┐
-                      │        CURIOSITY             │
-                      │  gaps · contradictions ·     │
-                      │  uncertainty · novelty ·     │
-                      │  disagreement · seeded work  │
-                      └──────────────┬───────────────┘
-                                     │ tasks
-                                     ▼
-   ┌──────────────┐          ┌──────────────┐          ┌──────────────┐
-   │   SENSES     │          │   WORKERS    │          │   ORACLE     │
-   │ inbox · local│  learn   │ math · code  │  propose │ optional LLM │
-   │ docs · feeds │─────────▶│ physics ·    │─────────▶│ reviewer /   │
-   │ web (opt.)   │          │ quantum ·    │          │ second       │
-   └──────────────┘          │ research ·   │          │ opinion      │
-                             │ strategy ... │          └──────┬───────┘
-                             └──────┬───────┘                 │
-                                    │ queue findings          │ quarantine
-                                    ▼                         ▼
-                             ┌─────────────────────────────────────┐
-                             │              QUEEN                  │
-                             │  claim · re-verify · duplicate      │
-                             │  filter · promotion gate · ledger   │
-                             └──────┬───────────────┬──────────────┘
-                                    │               │
-                         verified   │               │  rejected / held
-                                    ▼               ▼
-                             ┌────────────┐   ┌────────────┐
-                             │   FACTS    │   │ QUARANTINE │
-                             │  (memory)  │   │  (holding) │
-                             └──────┬─────┘   └────────────┘
-                                    │
-                                    ▼
-                             ┌────────────┐
-                             │   LEDGER   │
-                             │ hash chain │
-                             │ rollback   │
-                             └────────────┘
-                                    │
-                                    ▼
-                      ┌──────────────────────────────┐
-                      │  CHAT · GUI · GAMIFICATION   │
-                      │  recall · proof display ·    │
-                      │  progression · owner console │
-                      └──────────────────────────────┘
+**The categories are manufactured, not inherited.** A traditional taxonomy is drawn up by an author once and then it is done — a static tree of labels. Here the tree itself is built. You hand the system a topic like "integer partitions" or "rational arithmetic," and it drafts a category structure for that topic: what the classes are, how they differ, what distinguishes them. Then it **audits its own draft** — does each class actually behave differently from its neighbors when probed? Can real members be distinguished from near-misses? Only structures that pass this earning process get used. That is how the system covers unbounded territory: it is not limited to whatever an author foresaw, because it has a repeatable method for turning any new topic into a verified domain using the same spine every time.
+
+**The spine is the map, and it is a real one.** The structure the taxonomy hangs from is the E8 root system: 240 roots constructed as D₈ together with the half-spin coset, 120 of them positive, Cartan determinant 1, Dynkin arms 4-2-1. Each topic is reduced to a signature over eight link roles — what is predicated together, what shares a subject, what shares a value, what supports and what conflicts — and that signature is mapped onto nine spheres with a shell, an octave class, and gate positions taken from the mod-9 doubling hexad **[1, 2, 4, 8, 7, 5]**. The mapping is not decorative and it is not taken on faith: the system measures its own index quality — sphere occupancy, the share held by the most crowded sphere, entropy against the log₂(9) ceiling, how many distinct signatures actually exist — and **refuses an assignment that lands off the lattice, naming the reason**. A claim that a structure "works" without a quality measurement is the kind of claim this project does not make.
+
+**Classification is coordinates, not a label.** A problem that passes through the system is not filed under a single name. It is positioned along several axes at once: domain, spine sphere and shell, octave class, difficulty, novelty relative to what has already been verified, memory tier, and how confident the system is that the claim was checked rather than merely accepted. The Hive tracks where it has rich, verified material and where the map is empty — and that map is how it decides what to work on next. That decision is not a hunch. It is a small adaptive engine weighing uncertainty, novelty, and disagreement among different internal judges.
+
+**It thinks about how to think — and how to heal itself.** Around the classification core sits a working vocabulary of reasoning styles: worked micro-examples of how to approach proof, verification, contradiction, and uncertainty, stored so any part of the system can borrow a proven way of thinking instead of improvising. There is also a memory of past successes and failures — what got verified, what got repaired, what fell through — kept as an append-only record so history cannot be rewritten. When the system finds a bug in its own code, a repair lane tries fixes and accepts only one that actually runs clean. Nothing is patched in on a model's word alone.
+
+**The honest summary.** Think of it as a self-auditing curriculum. It invents new subject areas, demands that every section pass an executable test before its own internal agents can study it, tracks not just what is known but what is *confidently unknown*, schedules its own review and exploration, and keeps a tamper-evident diary of every change it makes to itself. A taxonomy is a map. This project is the surveyor that manufactures the map, tests each border point before inking it, admits the blank areas, and keeps exploring the blanks.
+
+---
+
+## 🏛️ How it works
+
+```mermaid
+flowchart TD
+    W["13 WORKER CLASSES<br/>math · code · physics · quantum · esoteric · algorithms<br/>scout · strategy · ui · research · sovereign · general · oracle<br/>A WORKER CANNOT WRITE A FACT"]
+    Q["QUEUE - a sieve, not a conveyor belt<br/>exact duplicates · resolved-window repeats · content hashes · paraphrase net<br/>duplicates reinforce the original instead of inflating the count"]
+    V["VERIFIERS<br/>executable lane: run the check<br/>corroboration lane: independent sourcing"]
+    J["THE QUEEN - the constitutional boundary<br/>independent re-verification + justification calculus<br/>provenance · category · checkability · agreement minus conflict · redundancy"]
+    M["DURABLE MEMORY - local SQLite, one file per concern<br/>facts · provenance · epistemic class · lineage index<br/>hash-chained append-only LEDGER · rollback snapshots"]
+    H["HELD / PARKED / REJECTED<br/>visible, with a stated reason, recheck scheduled"]
+    L["THE LOOP<br/>curiosity · sleep abstraction · self-repair · chain audit · cold-case recheck"]
+
+    W -- "proposes: reads, computes, probes, splits tasks, delegates" --> Q
+    Q --> V
+    V --> J
+    J -- "passes the gates" --> M
+    J -- "fails or waits" --> H
+    H -. "re-examined later" .-> V
+    M --> L
+    L -. "next tick" .-> W
+
+    classDef queen fill:#1f6feb,stroke:#0b2e59,color:#fff,font-weight:bold
+    classDef store fill:#1f883d,stroke:#0b3d1c,color:#fff
+    classDef hold fill:#8b5cf6,stroke:#3b1d63,color:#fff
+    class J queen
+    class M store
+    class H hold
 ```
 
-The diagram is deliberately one-directional: proposals flow toward the queen, and only the queen writes knowledge. Reads flow back out to chat, the GUI, and the curriculum.
+> [!NOTE]
+> Rendering as text instead? The same pipeline, in plain form:
+>
+> ```
+> workers propose → queue (sieve) → verifiers → queen (re-verify + justify)
+>    -> durable memory (hash-chained ledger) -> loop (curiosity, sleep, repair) -> next tick
+>                                    \-> held / parked / rejected, with a stated reason
+> ```
 
----
+### 👷 Workers propose
 
-### Workers propose
+Thirteen worker classes explore different kinds of work. They scan local documents, inboxes, feeds, web material, code, and their own generated experiments. A large question can be split into smaller tasks and handed to other workers, then merged back.
 
-Thirteen worker classes explore different kinds of work: math, code, physics, quantum, esoteric, algorithms, scout, strategy, UI, research, sovereign, general, and oracle. They scan local documents, inboxes, feeds, web material, code, and their own generated experiments. They can split a question into smaller tasks and hand the pieces to other workers.
+The important part is what they **cannot** do: **a worker cannot write a fact.** Workers queue findings. The queen disposes.
 
-The important part is what they cannot do: **a worker cannot write a fact.** Workers queue findings. The queen disposes.
+### 👑 The queen disposes
 
-### The queen disposes
+Only the queen writes durable memory. She claims a bounded batch, **re-verifies each finding independently**, and runs it through the promotion gates. A finding that fails is rejected, held, or parked — visibly, with a stated reason.
 
-Only the queen writes durable memory. She claims a bounded batch, re-verifies each finding independently, and sends it through the promotion gates. A finding that fails is rejected, held, or parked — visibly, with a reason.
+She is not a second opinion. She is the boundary between *"a worker said it"* and *"the hive knows it."*
 
-The queen is not a second opinion. She is the constitutional boundary between "a worker said it" and "the hive knows it."
+### 🔬 Two kinds of truth
 
-### Two kinds of truth
+- **Executable truth** — math evaluation, rational and complex arithmetic, combinatorics, code execution, file existence and content checks, plan schemas, accessibility checks, research schemas, sovereign audits. **The check runs.** It does not ask a model for a verdict.
+- **Corroborated truth** — claims that cannot be executed are judged on independent sourcing and coherence with what the hive already knows. (This is the rule being moved *to*. The two-anchor gate is still the one deciding today, and the new verdict is recorded beside it on every promotion.) Independence is measured over distinct source roots, so three copies of one article count as one source, and an encyclopedia or fact-check counts as **none** (they are leads, not authority). A failed executable check simply rejects: there is no path where a bad test result gets argued into memory.
 
-TheHive separates claims that can be executed from claims that can only be corroborated.
+### 🧠 The memory
 
-- **Executable truth** covers math evaluation, rational and complex arithmetic, combinatorics, code execution, file existence and content checks, plan schemas, accessibility checks, research schemas, and sovereign audits. The check runs. It does not ask a model for a verdict.
-- **Consensus truth** is quarantine-only. A claim needs at least two independent anchors to become a candidate. It still faces the same promotion gates.
+The durable layer is local SQLite, one file per concern: facts, queue, quarantine, ledger, models, dialogue, and style. The ledger is hash-chained. Promotion writes a rollback snapshot. Facts carry provenance, confidence, and a trail back to the check that admitted them — plus an epistemic classification (measurement, projection, prescription, or rule) and a lineage record naming the source they came from.
 
-A failed executable check simply rejects. There is no poison path where a bad test result gets argued into memory.
+The queue is a sieve, not a conveyor belt. Exact duplicates, resolved-window repeats, content hashes, and a paraphrase net catch the same idea arriving in different clothes. A duplicate reinforces the original instead of inflating the fact count.
 
-### How it evaluates bias, sourcing and online narratives
-
-The protocol includes a bias-resistant Al reasoning framework that combines a 20-point PSYOP / narrative-manipulation scoring system, a zero-bias source hierarchy, and a pre-audit addendum for systemic bias.
-
-Before evaluating any claim, the Al must assess power / enforcement structures, intentionality, whether evidence is raw data vs. model vs. policy, clusters of lived experience, and funding/peer-review gatekeeping. It then scores manipulation indicators, adjusts confidence and source credibility, and discloses findings.
-
-The protocol's core mandate is to prioritize raw primary evidence and never treat institutional authority, consensus, narrative coherence, emotional resonance, models, or peer review as proxies for truth. It instructs the Al to flag bias, circular citations, suppressed dissent, coordinated messaging, and enforcement vectors; to treat lived-experience clusters as investigative leads; and to state uncertainty clearly when primary sources are inaccessible.
-
-(This portion is still more so undergoing testing and is not as mature as some of the other aspects, But the full implementation of this protocol system will be incorporated into the final release.)
-
-### The memory
-
-The durable layer is local SQLite, one file per concern: facts, queue, quarantine, ledger, models, dialogue, and style. The ledger is hash-chained. Promotion writes a rollback snapshot. Facts carry provenance, confidence, and a trail back to the check that admitted them.
-
-The queue is a sieve, not a conveyor belt. Exact duplicates, resolved-window repeats, content hashes, and a cosine paraphrase net catch the same idea arriving in different clothes. A duplicate reinforces the original instead of inflating the fact count.
-
-### The loop
-
-A tick runs the hive:
+### 🔁 The loop
 
 1. Workers learn, plan, and work.
 2. The queen drains the queue.
-3. Maintenance replays episodes, runs sleep abstraction, archives cold material, decays memory, and verifies the chain.
+3. Maintenance replays episodes, runs sleep abstraction, archives cold material, decays memory, and **verifies the chain**.
 
-The loop is resumable. Kill it and restart it; it continues from the next tick. A watchdog notices dead ticks. The optional oracle can be attached for review, but it is off by default and its output still has to pass the same gates.
+Kill it and restart it — it continues from the next tick. A watchdog notices dead ticks. An optional LLM reviewer can be attached, but it is off by default and its output still has to pass the same gates.
 
-### It repairs itself
+### 🩺 It repairs itself
 
-A doctor lane can find and fix bugs in the hive's own code. A proposed fix is accepted only if it runs clean. The same rule applies to the system's own models: a self-built model is promoted through the same evaluation teeth as anything else.
+A doctor lane finds and fixes bugs in the hive's own code. A proposed fix is accepted **only if it runs clean** — never on a model's word. Self-built models face the same teeth as everything else.
 
----
-
-## How it compounds
+### 🌱 How it compounds
 
 TheHive does not train a giant model with gradients. It compounds small, measurable gains:
 
 - **Episodes and traces** turn each task into a reward signal. Bandits learn which strategies pay, per domain and per task kind.
 - **Quality-diversity archives** keep elite tasks and mutate or mate them, so the curriculum improves itself instead of repeating.
-- **RND novelty** measures surprise without consuming it: scoring peeks; only promotion and hold paths train.
+- **Novelty (RND)** measures surprise without consuming it: scoring peeks; only promotion and hold paths train.
 - **FSRS/Leitner memory** gives facts a forgetting curve, a review schedule, and a reason to be pulled again.
 - **Sleep abstraction** clusters verified rows into reusable templates — compression from episodes into skills.
 - **A self-model** is trained from the hive's own style and promoted facts, then distilled and gated before it serves chat.
@@ -215,106 +232,144 @@ This is the "constantly evolving" part of the image, implemented as counters, sc
 
 ---
 
-## It talks, but conversation is not memory
+## 💬 It talks, but conversation is not memory
 
 Chat is a layer over the same machinery, not a second brain. It routes intent, recalls scored facts, delegates probes to workers, and composes an answer with structural honesty:
 
-- Empty recall becomes "I don't know yet."
-- Low confidence is labeled.
-- A code block can be re-executed.
+- Empty recall becomes **"I don't know yet."**
+- Low confidence is labeled as low confidence.
+- A code block in an answer can be **re-executed**.
 - A failed execution becomes a queued probe, not a confident guess.
-- Conversation can teach style and queue research, but it cannot assert knowledge.
+- Conversation can teach **style** and queue **research**, but it cannot assert **knowledge**.
 
-The optional oracle can be asked for a second opinion. It is never trusted on its word.
-
----
-
-## Tests
-
-The following test notes are preserved from the repository's original README. They were run with live qwen and are not the same as the local deterministic benchmark pass documented below.
-
-```
-the hive finds and fixes, not just proves
-
-8 blind temp-file snippets, live qwen
-
-  hive
-    found:  8/8 with runtime proof
-    fixed:  8/8
-
-  Raw qwen (read only)
-    found:  3/8
-    fixed:  opines only, no verification
-```
-
-Note: During these tests, The Hive also found another bug in the files checked, which had been missed by multiple major online models. proving it can use a small 4B model with an intelligence score of 12.4 to beat major models scoring 40-50. it drastically improves not only performance but model intelligence as well.
+The optional LLM reviewer can be asked for a second opinion. It is never trusted on its word.
 
 ---
 
+## 📊 Measured results
+
+> The image promises faster, smarter, more accurate. These are the receipts.
+
+### Head-to-head against a raw model
+
+Same underlying model, with and without the hive around it.
+
+| Task | Raw model | TheHive | Verdict |
+|---|---|---|---|
+| **Blind bug hunt** (8 temp-file snippets) | found **3 / 8** | found **8 / 8** with runtime proof, fixed **8 / 8** | the gap reading can't close |
+| `what is 144/12` | 2.99 s (token generation) | **0.24 s** — deterministic synthesis, **zero tokens** | **12× faster** |
+| Formulate an invitation reply | 5.25 s | **3.8 s** | ~1.4× faster |
+| Bug hunt `mutable_state.py` | 16.9 s | **6.6 s** (same model) | same findings, **2.6× faster** |
+| Bug hunt `offbyone.py` | 11.3 s | **8.4 s** | same findings, faster |
+| Bug hunt `none_trap.py` | 9.6 s | **9.2 s** | same findings |
+| **Execution proofs** (3 planted bugs) | *opines only* | **3 / 3 proven by running them** | proof vs. opinion |
+| Fix round-trip | proposes fixes (2.3–5.1 s) | verifies all 3 → **PASS in 0.11 s each** | machine-verified, not eyeballed |
+
+> [!NOTE]
+> **What is measured here and what is reported.** The Hive-side figures above (8/8 found with runtime proof, 8/8 fixed, 0.11 s verification per fix) come from our own runs and are reproducible in kind, even if the exact milliseconds vary by machine. The observation that a 4B model scoring 12.4 on third-party benchmarks outperformed models scoring 40–50 on the same files is **our report of what happened in those sessions**, not a benchmark we can independently certify here — the external scores belong to their publishers.
+
+### Verification lanes
+
+The Hive does not ask a model whether an answer is correct. **It runs the check.** Each lane was exercised with 500 valid claims and 500 deliberately tampered claims.
+
+| Lane | Calls | Valid accepted | Tampered rejected | False accepts | False rejects | Throughput | p50 | p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Math | 1,000 | **500 / 500** | **500 / 500** | 0 | 0 | 875.9 /s | 0.858 ms | 2.335 ms |
+| Rational | 1,000 | **500 / 500** | **500 / 500** | 0 | 0 | 4,078.4 /s | 0.189 ms | 0.600 ms |
+| Complex | 1,000 | **500 / 500** | **500 / 500** | 0 | 0 | 710.7 /s | 1.170 ms | 2.916 ms |
+| Combinatorics | 1,000 | **500 / 500** | **500 / 500** | 0 | 0 | 1,309.2 /s | 0.606 ms | 1.561 ms |
+
+Capability report: **240 / 240 graded claims correct · 48 / 48 tampered claims caught · mutation score 1.000.**
+
+### Domain gates and scale
+
+Gates are not "does the happy path work." They check that the evaluator **catches deliberately corrupted claims**.
+
+| Domain | Gate suite | Mutation suite | Errors | Mutation score |
+|---|---:|---:|---:|---:|
+| Complex | 64 / 64 | 27 / 27 | 0 | 1.000 |
+| Rational | 80 / 80 | 10 / 10 | 0 | 1.000 |
+| Combinatorics | 96 / 96 | 11 / 11 | 0 | 1.000 |
+| Lattice | 256 / 256 | 30 / 30 | 0 | 1.000 |
+| Language (grammar substrate) | 112 / 112 | 31 / 31 | 0 | 1.000 |
+
+At the largest measured tick count, single-process:
+
+| Domain | Graded | Distinct claims | Wall time | Errors | Mutation score |
+|---|---:|---:|---:|---:|---:|
+| Complex | 1,024 | 267 | 2.43 s | 0 | 1.000 |
+| Rational | 1,280 | 10 | 1.51 s | 0 | 1.000 |
+| Combinatorics | 1,536 | 11 | 1.73 s | 0 | 1.000 |
+
+Executable claims are run, not judged: **30 / 30 snippets passed · 9.07 executions/s · p50 107.2 ms · p95 148.7 ms · max 165.1 ms.**
+
+### Security: the sandbox was probed
+
+Not a promise in a system prompt — a boundary that was attacked and held.
+
+| Metric | Result |
+|---|---:|
+| Hostile probes | 22 |
+| **Refused** | **22 / 22** |
+| Exceptions raised | **0** |
+| Refusal rate | **1.000** |
+| Section wall time | 6.3 ms |
+
+### Memory: recall, dedupe, ledger
+
+**Recall** — 500 facts seeded, 100 queries:
+
+| Metric | Result |
+|---|---:|
+| Top-1 accuracy | **1.000** |
+| Queries / second | 1.1 |
+| p50 latency | 876 ms |
+| p95 latency | 1,081 ms |
+
+The separate recall gate (n=12) measured **top-1 1.000 · recall@3 1.000 · MRR 1.000**.
+
+**Queue deduplication** — 500 unique submissions, then the same 500 again:
+
+| Metric | Result |
+|---|---:|
+| Rows after unique batch | 500 |
+| **Rows after duplicate batch** | **500** |
+| Dedupe ratio | **1.000** |
+| Unique intake rate | 15.5 /s |
+| Duplicate rejection rate | 59.9 /s |
+
+Duplicates **reinforce** the original row instead of inflating the fact count.
+
+**Ledger** — append, verify, tamper, detect, restore:
+
+| Metric | Result |
+|---|---:|
+| Entries | 3,000 |
+| Append rate | 28.7 /s |
+| Chain verification rate | **39,694.5 /s** |
+| Chain intact | **true** |
+| Tamper detected | **true** |
+| Restore verified | **true** |
+
+### Conservatism: promotion is the hardest gate
+
+In a cold calibration window:
+
 ```
-doing some more basic testing on the middleware api aspect of the hive 
-
-TASK: what is 144/12
-  Raw qwen: 2.99 s (token gen)
-  Hive:     0.24 s — Answer (math): 144/12 = 12
-  Verdict:  hive 12× faster via deterministic synth, zero tokens
-
-TASK: formulate invitation reply
-  Raw qwen: 5.25 s
-  Hive:     3.8 s — packaged oracle lane
-  Verdict:  hive ~1.4× faster, tightened system prompt
-
-TASK: bug hunt mutable_state.py
-  Raw qwen: 16.9 s
-  Hive:     6.6 s (hive-Q, same qwen model)
-  Verdict:  same findings, 2.6× faster packaging
-
-TASK: bug hunt offbyone.py
-  Raw qwen: 11.3 s
-  Hive:     8.4 s
-  Verdict:  same findings, faster
-
-TASK: bug hunt none_trap.py
-  Raw qwen: 9.6 s
-  Hive:     9.2 s
-  Verdict:  same findings
-
-TASK: execution proofs
-  Raw qwen: — (only opines)
-  Hive:     3/3 fail → all bugs PROVEN by running them
-  Verdict:  the gap reading can't close
-
-TASK: fix round-trip
-  Raw qwen: raw proposes fixes (2.3–5.1 s)
-  Hive:     hive verifies all 3 → PASS in 0.11 s each
-  Verdict:  machine-verified, not eyeballed
-
-
-WHAT THIS ACTUALLY DEMONSTRATES
-
-1. The hive wins twice over the raw model: on latency (packaged lane prompts are tighter; 
-synth fast-paths skip token generation for any model callable deterministically) and on correctness 
-— every verdict is a receipt on the ledger, not prose.
-
-2. The real differentiator is execution: raw and hive-Q both read the code (same qwen weights — identical findings as expected). 
-But the hive's code_run gate ran all three planted-bug snippets and produced runtime proof (pass: False) in milliseconds — 
-behavior like the mutable-default state carryover is proven, not guessed. 
-And when raw's fixes came back, the hive verified all three to PASS in ~0.1 s each.
-
-3. Receipts everywhere: hive answers carry provenance; raw answers are just text.
+100 claims submitted
+100 claims verified
+  1 claim promoted
+ 99 claims held by the calibration gate
+  1 fact stored
 ```
 
----
+The held claims were **verified but not admitted**: their information gain stayed below the gate's floor after calibration detected miscalibration. This is intended. Verification answers *"is this true?"* Promotion also asks *"does this teach the system something it does not already know, and is it calibrated enough to trust the commitment?"*
 
-# Formula Coverage — 156 Topics Across 14 Domains
+A separate synthetic warm-window run — used only to measure steady-state throughput — promoted **52 / 100** at **2.3 promotions/s** before the gate re-engaged. That is a simulation of a warmed window, not a production state.
 
-This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). It is deliberately separate from the repository's **G138 card gate**: G138 is 138 present A–L subject cards and excludes Arts (12) and Interdisciplinary (10). The full A–N card catalog is 167 IDs (160 present, 7 Batch 4 cards absent).
+### 🧮 Formula coverage across 14 domains
 
-**What a PASS means.** Each topic has one representative formula and one deterministic check with fixed inputs. A PASS means the formula expression evaluated to the recorded expected value. It verifies formula evaluation, not full subject coverage and not every formula in the field.
-
-**Result: 156/156 passed, 0 failed.**
-
-## Summary
+The system was asked to grade one representative formula per topic across a 156-topic, 14-domain taxonomy — from propositional logic and combinatorics to pharmacokinetics, Hardy–Weinberg equilibrium, Black–Scholes, and Ohm's law. Each topic's check is a deterministic evaluation against a recorded expected value.
 
 | Domain | Topics | Passed | Failed |
 |---|---:|---:|---:|
@@ -334,7 +389,12 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | Interdisciplinary | 10 | 10 | 0 |
 | **Total** | **156** | **156** | **0** |
 
-## Topics by Domain
+**What a PASS means, stated exactly:** the formula expression evaluated to the recorded expected value under a deterministic check with fixed inputs. It verifies formula evaluation — not full subject coverage, and not every formula in a field.
+
+The harness is not published yet, so the honest way to check this claim is the one provided: **the full 156-row table is printed below**, topic by topic, with the formula, the executable check, and the expected value. Every row can be verified by hand, in any calculator, without our code.
+
+<details>
+<summary><b>📚 The full topic list — 156 formulas, one deterministic check each</b></summary>
 
 <details>
 <summary><strong>Formal & Mathematical Sciences</strong> — 22 topics, 22/22 passed</summary>
@@ -365,7 +425,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T022 | Type theory | `(lambda x. x) y -> y` | `identity(y)` | `5` | numeric - beta reduction | PASS |
 
 </details>
-
 <details>
 <summary><strong>Physics & Astronomy</strong> — 15 topics, 15/15 passed</summary>
 
@@ -388,7 +447,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T037 | Cosmology | `v = H0 d` | `H0 * d` | `7000` | numeric | PASS |
 
 </details>
-
 <details>
 <summary><strong>Chemistry</strong> — 8 topics, 8/8 passed</summary>
 
@@ -404,7 +462,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T045 | Polymer chemistry | `Mn = sum(Ni Mi) / sum(Ni)` | `sum(Ni[i] * Mi[i] for i in range(len(Ni))) / sum(Ni)` | `16.666666666666668` | numeric | PASS |
 
 </details>
-
 <details>
 <summary><strong>Biology & Life Sciences</strong> — 13 topics, 13/13 passed</summary>
 
@@ -425,7 +482,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T058 | Zoology | `Y = a M^b` | `a * M**b` | `31.622776601683793` | numeric | PASS |
 
 </details>
-
 <details>
 <summary><strong>Earth & Environmental Sciences</strong> — 7 topics, 7/7 passed</summary>
 
@@ -440,7 +496,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T065 | Hydrology | `Q = (1/n) A R^(2/3) S^(1/2)` | `(1 / n) * A * R**(2 / 3) * S**(1 / 2)` | `1` | numeric | PASS |
 
 </details>
-
 <details>
 <summary><strong>Social Sciences</strong> — 13 topics, 13/13 passed</summary>
 
@@ -461,7 +516,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T078 | Game theory | `EU = sum p_i u_i` | `p[0] * u[0] + p[1] * u[1]` | `5` | numeric | PASS |
 
 </details>
-
 <details>
 <summary><strong>Law & Governance</strong> — 5 topics, 5/5 passed</summary>
 
@@ -474,7 +528,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T083 | Administrative law | `review = not arbitrary & capricious` | `not arbitrary` | `True` | logic | PASS |
 
 </details>
-
 <details>
 <summary><strong>Humanities</strong> — 10 topics, 10/10 passed</summary>
 
@@ -492,7 +545,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T093 | Archaeology | `N = N0 exp(-lambda t)` | `N0 * exp(-lam * t)` | `0.36787944117144233` | numeric - radiocarbon dating | PASS |
 
 </details>
-
 <details>
 <summary><strong>Computer Science</strong> — 15 topics, 15/15 passed</summary>
 
@@ -515,7 +567,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T108 | Software engineering | `D = defects / KLOC` | `defects / KLOC` | `0.5` | numeric | PASS |
 
 </details>
-
 <details>
 <summary><strong>Engineering</strong> — 9 topics, 9/9 passed</summary>
 
@@ -532,7 +583,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T117 | Biomedical engineering | `J = -D dC/dx` | `D * dC / dx` | `0.5` | numeric - magnitude | PASS |
 
 </details>
-
 <details>
 <summary><strong>Medicine & Health</strong> — 9 topics, 9/9 passed</summary>
 
@@ -549,7 +599,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T126 | Psychiatry | `PHQ-9 = sum items` | `items[0] + items[1] + items[2]` | `6` | numeric | PASS |
 
 </details>
-
 <details>
 <summary><strong>Business & Management</strong> — 8 topics, 8/8 passed</summary>
 
@@ -565,7 +614,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T134 | Supply chain | `inventory = throughput x flow time` | `throughput * flow_time` | `6` | numeric - Little's law | PASS |
 
 </details>
-
 <details>
 <summary><strong>Arts & Design</strong> — 12 topics, 12/12 passed</summary>
 
@@ -585,7 +633,6 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 | T146 | Culinary arts | `new yield = old yield x factor` | `old * factor` | `6` | numeric | PASS |
 
 </details>
-
 <details>
 <summary><strong>Interdisciplinary</strong> — 10 topics, 10/10 passed</summary>
 
@@ -604,230 +651,260 @@ This table follows the owner's **156-topic, 14-domain taxonomy** (2026-11-17). I
 
 </details>
 
-this lane could be extended to unit conversions, financial calculations, legal rule-checking, or engineering validations and more, all without hallucination risk.
+</details>
 
 ---
 
-## What works today
-
-The numbers below are not the pitch. They are the receipts.
-
-### Deterministic verification lanes
-
-TheHive does not ask a model whether an answer is correct. It runs the check.
-
-Four verifier lanes are implemented and measured:
-
-| Lane | Calls | Correct accepted | Tampered rejected | False accepts | False rejects | Throughput | p50 | p95 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Math | 1,000 | 500 / 500 | 500 / 500 | 0 | 0 | 875.9 calls/s | 0.858 ms | 2.335 ms |
-| Rational | 1,000 | 500 / 500 | 500 / 500 | 0 | 0 | 4,078.4 calls/s | 0.189 ms | 0.600 ms |
-| Complex | 1,000 | 500 / 500 | 500 / 500 | 0 | 0 | 710.7 calls/s | 1.170 ms | 2.916 ms |
-| Combinatorics | 1,000 | 500 / 500 | 500 / 500 | 0 | 0 | 1,309.2 calls/s | 0.606 ms | 1.561 ms |
-
-Each lane was exercised with 500 valid claims and 500 tampered claims. The verifier accepted every valid claim and rejected every tampered claim.
-
-A separate capability report measured:
-
-- **240 / 240 graded claims correct**
-- **48 / 48 tampered claims caught**
-- **Mutation score 1.000**
-
-### Domain gates
-
-Each implemented domain has a gate suite and a mutation suite:
-
-| Domain | Gate suite | Mutation suite | Errors | Mutation score |
-|---|---:|---:|---:|---:|
-| Complex | 64 / 64 | 27 / 27 | 0 | 1.000 |
-| Rational | 80 / 80 | 10 / 10 | 0 | 1.000 |
-| Combinatorics | 96 / 96 | 11 / 11 | 0 | 1.000 |
-
-The gates are not just “does the happy path work.” They check that the domain evaluator catches deliberately corrupted claims.
-
-### Scale behavior
-
-At the largest measured tick count:
-
-| Domain | Graded | Distinct claims | Wall time | Errors | Mutation score |
-|---|---:|---:|---:|---:|---:|
-| Complex | 1,024 | 267 | 2.43 s | 0 | 1.000 |
-| Rational | 1,280 | 10 | 1.51 s | 0 | 1.000 |
-| Combinatorics | 1,536 | 11 | 1.73 s | 0 | 1.000 |
-
-These are single-process measurements, not distributed throughput claims. They show that the gate path remains stable as the number of generated claims grows.
-
-### Code execution gate
-
-Executable claims are run, not judged by opinion.
-
-- **30 / 30 snippets passed**
-- **9.07 executions/s**
-- **p50 107.2 ms**
-- **p95 148.7 ms**
-- **max 165.1 ms**
-
-### Sandbox refusals
-
-The sandbox was probed with hostile inputs designed to escape, persist, or abuse execution.
-
-- **22 / 22 probes refused**
-- **0 exceptions raised**
-- **Refusal rate 1.000**
-- **Section wall time 6.3 ms**
-
-The sandbox is not a promise in a system prompt. It is a boundary that was tested.
-
-### Recall
-
-A recall benchmark seeded 500 facts and ran 100 queries.
-
-| Metric | Result |
-|---|---:|
-| Top-1 accuracy | **1.000** |
-| Queries per second | **1.1** |
-| p50 latency | **876 ms** |
-| p95 latency | **1,081 ms** |
-
-This is a correctness result at a small scale, not a production latency claim. The separate recall gate (n=12) also measured top-1 1.000, recall@3 1.000, and MRR 1.000.
-
-### Queue deduplication
-
-The queue was tested with 500 unique submissions followed by 500 exact duplicates.
-
-| Metric | Result |
-|---|---:|
-| Unique rows after unique batch | 500 |
-| Rows after duplicate batch | 500 |
-| Dedupe ratio | **1.000** |
-| Unique intake rate | 15.5 /s |
-| Duplicate rejection rate | 59.9 /s |
-
-Duplicates reinforce the existing row instead of bloating the queue.
-
-### Ledger integrity
-
-The ledger is append-oriented and tamper-evident.
-
-| Metric | Result |
-|---|---:|
-| Entries | 3,000 |
-| Append rate | 28.7 /s |
-| Verification rate | 39,694.5 /s |
-| Chain intact | **true** |
-| Tamper detected | **true** |
-| Restore verified | **true** |
-
-The ledger test appends entries, verifies the chain, tampers with the record set, confirms detection, and confirms restoration.
-
-### Promotion is deliberately conservative
-
-Promotion is where a verified claim becomes durable memory. It is the most gated step in the system.
-
-In a cold calibration window:
-
-- **100 claims submitted**
-- **100 claims verified**
-- **1 claim promoted**
-- **99 claims held** by the calibration gate
-- **1 fact stored**
-
-The held claims were verified but not admitted: their information gain stayed below the gate’s floor after the calibration window detected miscalibration. This is the intended behavior. Verification answers “is this true?” Promotion also asks “does this teach the system something it does not already know, and is the system calibrated enough to trust the commitment?”
-
-A separate synthetic warm-window run, used only to measure steady-state throughput, promoted **52 / 100** claims at **2.3 promotions/s** before the calibration gate re-engaged. That run is a simulation of a warmed window, not a production state.
-
----
-
-## Test posture
-
-The full suite is not presented as “all green.” It is presented as measured.
+### 🧪 Test posture
 
 | Suite | Result |
 |---|---|
-| Full suite | **791 passed, 11 failed, 1 deselected** in 384.63 s |
-| Known-failure isolation | **11 failed, 51 passed** in 97.23 s |
-| Core verifier subset | **197 passed, 0 failed** in 16.22 s |
-| Capability report | **240 / 240 graded, 48 / 48 tampered, mutation 1.000** |
-| Domain gates | **Complex 64/64 + 27/27; Rational 80/80 + 10/10; Combinatorics 96/96 + 11/11** |
-| Recall gate | **Top-1 1.000, recall@3 1.000, MRR 1.000** (n=12) |
+| **Full suite** | **1,708 passed · 0 failed · 1 deselected** in 638.15 s (1,709 collected) |
+| Test functions written | **1,445** |
+| Lines of test code | **27,462** |
+| Module self-check receipts | **167 internal assertions, all green** |
+| Doctrine guard | memory ceiling pinned at 320 MB; heavy imports banned from runtime paths; single-promoter rule enforced |
 
-The 11 failures are one known deterministic regression in the chat reply wrapper: every failure collapses to the same fallback string, `Not found in available sources.` They are isolated from the verifier core. The core subset is green. The full suite is reported with the failure count because a test report that hides a known failure is not a test report.
+> [!NOTE]
+> One deselected test requires a live network endpoint and is excluded from offline runs. It is listed rather than hidden. This project's rule is: **a test report that hides a known failure is marketing, not evidence.**
 
 ---
 
-## Measured live state
+## 🌀 The mathematics substrate
 
-The following counts were read from the live system at measurement time. They describe state, not capacity.
+The Hive's taxonomy is built on real structure, computed by the system and re-verified on every run — not quoted from a page.
+
+| Claim | Status |
+|---|---|
+| **E8 has exactly 240 roots**, constructed as D₈ ∪ the half-spin coset | ✅ recomputed: **240 / 240**, all unit norm |
+| **Cartan determinant of E8 = 1** | ✅ computed from the Cartan matrix |
+| **Order of the Weyl group W(E₈)** = 2¹⁴·3⁵·5²·7 | ✅ **696,729,600** |
+| **Moonshine**: first nontrivial graded dimension **196,884 = 1 + 196,883** | ✅ verified as a decomposition |
+| **Leech lattice kissing number 196,560 = 819 × 240** | ✅ verified — the E8 shell and the Leech lattice meet |
+| **432 = 2⁴·3³** (a {2,3}-smooth tuning basis) vs **440 = 2³·5·11** | ✅ factorization computed; 432 sits in the subgroup the design uses |
+| **Nine spheres, leaving 6 root contacts** — and 6 is the size of the mod-9 doubling hexad **[1, 2, 4, 8, 7, 5]** | ✅ computed, base-dependent, and reported as such |
+| Second shell per sphere = **240**, matching the E8 kissing number and the Eisenstein E₄ coefficient | ✅ two independent routes agree |
+| Off-lattice assignments are **refused with a named reason** | ✅ pinned |
+
+This is not decoration. The spine, sphere addresses, octaves, and gate positions are the coordinates the system uses to organize topics — and every one of them is checked by computation rather than asserted.
+
+---
+
+## ⚛️ The quantum substrate
+
+The Hive models knowledge states with real quantum machinery — density operators, entropy, channels, and open-system evolution — because information that interferes, decoheres, and combines non-classically is better described that way than with a similarity score.
+
+Verified properties, recomputed each run:
+
+| Property | Result |
+|---|---|
+| Two independent routes to **Uhlmann fidelity** agree | ✅ |
+| **Lindblad evolution matches analytic dephasing** | ✅ |
+| Trace preserved under channel evolution | ✅ |
+| Positivity preserved | ✅ |
+| Coherence decays under dephasing; entropy increases | ✅ |
+| **Broken Kraus set detected** · **bad POVM detected** · **bad trace detected** | ✅ all three refused |
+| Fuchs–van de Graaf relation holds | ✅ |
+| Bures distance self-zero residual | 2.66 × 10⁻¹⁵ |
+| Concurrence: Bell pair **1.0**, product state **0** | ✅ |
+
+The point is not that the math is exotic. It is that the system **checks its own channels** and refuses invalid ones — a malformed quantum operation is caught the same way a malformed claim is.
+
+---
+
+## 🧩 The mind: four cognitive faculties
+
+The queen is being given a mind, not a script. Four faculties are built, each with its own self-check receipts and its own published limitations.
+
+| Faculty | What it does | Receipts |
+|---|---|---|
+| **Global workspace** (`core/workspace.py`) | Coalition formation, capacity from the participation ratio **N_eff = 1/Σp²**, excitation/inhibition competition on a Wilson–Cowan dynamic with eigenvalue stability checks, impasse detection, and subgoal escalation | **16 / 16** |
+| **Discrimination** (`core/mind_discrimination.py`) | Signal detection: **d′ = z(H) − z(F)**, criterion **c = −½(z(H)+z(F))**, likelihood-ratio **β = exp(c·d′ + d′²/2)** — separating *how well it tells* from *how timid it is* | **32 / 32** |
+| **Provenance** (`core/provenance.py`) | Recorded lineage, source tiers with **authority separated from investigative value**, independence as **N_eff over distinct source roots**, and circular-citation cluster detection | **31 / 31** |
+| **Epistemics + justification** (`core/epistemics.py`, `core/justification.py`) | Data / Model / Policy / Protocol classification, out-of-sample validation against the ledger, and a **log-likelihood-ratio posterior** decided against a **derived** threshold instead of a hard-coded count | **40 / 40** and **34 / 34** |
+
+**The consensus rule is being replaced by arithmetic.** Where the old gate asked *"are there at least two pointers?"*, the new calculus computes:
+
+```
+e_i ∈ [0,1]        0.5 means THIS FACTOR CARRIES NO INFORMATION
+contribution_i = w_i · ln( e_i / (1 − e_i) )
+
+logit P(true) = prior
+              + provenance   (independent source roots, tier-weighted)
+              + category     (measurement > validated model > projection > policy)
+              + checkable    (can it be verified by computation?)
+              + agreement    − conflict
+              + redundancy   + authority
+              − narrative risk
+
+accept when logit ≥ β*,  β* = ln( (C_fa / C_miss) · ((1 − π) / π) )
+```
+
+`β*` is **computed from the system's own error asymmetry and base rate** — so the threshold moves as the hive learns. The constant 2 never moved and never depended on anything.
+
+> [!IMPORTANT]
+> **Absence of evidence is scored as neutral, never as disproof.** A claim with one witness is not false: it is accepted as **`active_unsourced`** — held as knowledge, its provenance gap stated plainly, and corroboration work queued against it. A request, an imperative, and a question are rejected, because they cannot be true.
+
+---
+
+## 🛰️ How it evaluates sources and narratives
+
+The Hive carries a **bias-resistant evaluation protocol** for external information: a 20-indicator narrative-manipulation (PSYOP) scoring system, a zero-bias source hierarchy, and a pre-audit addendum for systemic bias.
+
+Before any claim is scored, it assesses:
+
+1. **Enforcement structure** — who benefits operationally, and what enforces acceptance.
+2. **Intentionality triad** — one-directional bias, coordinated action, institutional self-preservation.
+3. **Epistemic category** — **raw data vs. model vs. policy**, never conflated. A model is downgraded unless validated out-of-sample. A policy is never presented as a scientific conclusion.
+4. **Lived-experience clusters** — independent first-hand reports are treated as **investigative leads**, not noise.
+5. **Funding and gatekeeping** — peer review is a filter for institutional acceptability, not a guarantee of accuracy.
+
+**Source tiers, as implemented:**
+
+| Tier | Class | Authority | Counts as independent sourcing |
+|---|---|---:|---:|
+| 1 | Raw primary: file reads, executed computations, unredacted records | **1.00** | ✅ |
+| 2 | Direct witness / owner authority | 0.85 | ✅ |
+| 3 | Preprint or dataset with methodology reachable | 0.60 | ✅ |
+| 4 | Reporting that links to a retrievable primary | 0.45 | ✅ |
+| 5 | News summary with no primary link | 0.15 | ❌ |
+| **6** | **Encyclopedias and fact-checking aggregators** | **0.00** | ❌ |
+| 7 | Peer-reviewed without accessible data or funding disclosure | 0.00 | ❌ |
+| 8 | Partisan / advocacy (derived from citation behavior, never a list) | 0.00 | ❌ |
+| 9 | AI-generated summary — **including the Hive's own** | **0.00** | ❌ |
+
+> [!CAUTION]
+> **A Wikipedia article or a fact-check never counts as corroboration.** They are *investigative* — useful for finding primary sources and for revealing how a claim is being framed — and they carry **zero authority** in the truth calculus. Chain enough aggregators together and the system reports *no authoritative source*, not "many sources agree." The Hive's own generated text is tier 9: **it is structurally forbidden from corroborating itself.**
+
+Aggregation is continuous, not banded: risk combines by noisy-OR over measurable signals, confidence adjusts in log-odds, and **every score is reported with its coverage** — the fraction of criteria that could actually be assessed. A low risk score computed from 3 of 20 criteria is never presented as a clean bill of health.
+
+> [!NOTE]
+> This protocol layer is the youngest part of the system. It is implemented and measured in part; the parts that cannot be computed from available data are **declared as gaps** rather than approximated with guesses.
+
+---
+
+## 🔍 The Hive audits itself, and publishes the bad news
+
+This is the part most projects do not do.
+
+The Hive was asked to measure its own knowledge base, and it reported what it found:
+
+| Finding | Measurement |
+|---|---|
+| Promotions that were **records incapable of being true or false** | **1,651 of 2,325 (71.0%)** — flagged append-only, never deleted |
+| Facts with **no authoritative source in the store** | **1,899 of 3,075 (61.8%)** |
+| Facts resting on exactly one ground | 1,173 (38.1%) |
+| Consensus promotions where **two "independent" anchors traced to one source** | **273 of 706 (38.7%)** |
+| Consensus promotions with **no recoverable lineage at all** | 304 of 706 (43.1%) |
+| Past decisions that **would change** under the new calculus | **236 of 360 sampled (65.6%)** |
+| Its own primary-source intake was mostly **file headers**, not content | **9,745 of 9,766 (99.8%)** |
+| Claims the system has ever **retracted** | **0** — which is why self-evaluation had to be built before it could be measured |
+
+> [!IMPORTANT]
+> These numbers are not a weakness of the report. They are the point. A knowledge system that cannot tell you how much of its knowledge is ungrounded is not conservative — it is **blind**. The Hive measures its own epistemic debt, writes it down, flags it in the store, and uses it to decide what to investigate next. Every one of these findings was produced by the system's own test harness, and every correction is recorded in an append-only history rather than quietly edited.
+
+---
+
+## 📦 Live state
+
+Read directly from the running store at measurement time. These describe **state**, not capacity.
 
 <details>
-<summary>Show live-state counts</summary>
+<summary><b>Show live-state counts (2026-12-05)</b></summary>
 
 | Store | Count |
 |---|---:|
-| Facts | 3,064 |
-| Queue rows | 8,844 |
-| Queue: promoted | 2,314 |
-| Queue: rejected | 1,854 |
-| Queue: verified | 4,676 |
-| Ledger entries | 82,345 |
-| Quarantine rows | 110,637 |
-| Quarantine: machine-held | 110,636 |
-| Quarantine: human-held | 1 |
-| Oracle queue | 250,333 |
-| Oracle receipts | 335 |
-| Episodes | 3,375 |
-| Bandit arms | 114 |
-| Flow stats | 95 |
-| QD cells | 21 |
-| Models | 240 |
-| Training runs | 242 |
-| Style exemplars | 500 |
-| N-grams | 2,007 |
-| Dialogue turns | 200 |
-| Dialogue attic | 3,213 |
-| Entities | 500 |
-| Entity attic | 11,917 |
+| Facts | 3,075 |
+| Queue rows | 8,866 |
+| — promoted | 2,325 |
+| — verified | 4,680 |
+| — rejected | 1,861 |
+| **Ledger entries (hash-chained)** | **104,297** |
+| Quarantine rows | 112,441 |
+| — machine-held | 112,440 |
+| — human-held | 1 |
+| Correlations | 2,637 |
+| Correlation observations (append-only) | 4,775 |
+| Duplicate links | 1,986 |
+| Fact flags (non-claims, contentless) | 2,210 |
+| **Source roots recorded** | 2,779 |
+| **Claim provenance rows** | 4,054 |
+| Citation edges | 2,418 |
+| Epistemic classifications | 3,085 |
+| Claim index rows | 7,911 |
 
 </details>
 
-The large quarantine and oracle-queue counts are not failures. They are the visible cost of keeping unverified material out of durable memory.
+The large quarantine counts are not failures. They are the **visible cost of keeping unverified material out of durable memory** — 112,441 quarantined against 3,075 admitted.
+
+**Footprint** (measured against a pinned 320 MB ceiling enforced by a test):
+
+| Workload | Peak RSS | Wall time |
+|---|---:|---:|
+| Bare import | 14.4 MB | 0.05 s |
+| Serve (56 recall rows) | 32.1 MB | 7.23 s |
+| Queen drain cycle | 41.6 MB | 0.42 s |
+| Mind cycles (200) | 36.1 MB | 0.11 s |
+
+That is **4.14 MB-seconds per recall row**, on a laptop, with no cloud call in the reasoning path.
 
 ---
 
-## Scope
+## 📐 Scope
 
-The measured working tree contains:
+Measured from the working tree:
 
-- **803 test functions**
-- **~54,518 lines of Python**
-- **43 core Python modules**
-- **17 swarm modules**
-- **3 GUI Python modules**
-- **30 JavaScript files**
-- **2 HTML files**
-- **1 CSS file**
-- **3 domain specification files**
+- **1,445 test functions** · **27,462 lines of test code**
+- **72,549 lines of Python** across **249 Python files**
+- **63 core modules** · **17 swarm modules** · **3 GUI modules**
+- **30 JavaScript files** · **2 HTML files** · **1 CSS file**
+- **70 runtime configuration keys**, of which **40 are boolean features** — each registered with a default and an environment kill switch
+- Of those 40, **three are on**: two record lineage and classification at ingest, one computes and logs a justification verdict. **None of the switches that change what the queen admits has been A/B-tested against the frozen gates yet**, and that is stated rather than glossed.
 
 The core source remains private during preview. This README is the public description of behavior and evidence, not a build guide or a source dump.
 
 ---
 
-## Design principles
+## 🧭 Design principles
 
 1. **Verify before remember.** A claim that cannot be checked does not become durable memory.
 2. **Proposal is cheap; commitment is expensive.** Models generate candidates. Gates decide what survives.
-3. **Local, private, transparent.** The system is the opposite of a black box.
-4. **Every action is logged; every move is reversible; every consequence is measured.**
-5. **No topic limits; no forgiveness into fact.** The hive may explore anything. What it may remember is still gated by proof.
+3. **Local, private, transparent.** The opposite of a black box.
+4. **Every action is logged; every move is reversible; every consequence is measured; every detail is traceable.**
+5. **No content limits; no forgiveness into fact.** The hive may explore anything. What it may *remember* is gated by proof.
 6. **Every mistake is corrected; every error becomes a lesson.** Repair is a lane, not a promise.
 7. **Report the failure count.** A test report that hides a known failure is marketing, not evidence.
+8. **Never replace a working design with a convenient one.** When a first attempt fails, the fix is to make the representation match the theory — not to drop the theory.
+9. **No fixed top-k, no hard-coded limits.** Conclusions come from formulas over many measured factors, with every constant disclosed.
+10. **Absence of evidence is not evidence of absence.** Unmeasured means unmeasured.
 
 ---
 
-## The ambition
+## 🗺️ Roadmap
+
+| Now | Next |
+|---|---|
+| Verification lanes, gates, ledger, dedupe, recall | **Primary-source intake** — the store needs grounds, not more pointers |
+| Provenance and epistemic classification recorded **at ingest** | **Narrative-risk scoring** fully implemented with falsification tests |
+| Justification calculus computed and logged on every promotion | **Authority transfer** once measured against the frozen gates |
+| Four cognitive faculties with 167 internal receipts | **Self-knowledge and coherence** faculties |
+| Owner authority held as *active but unsourced* | **Verification-goal generation** — the queen dispatches work to substantiate what the owner asserts |
+| Entity/funding relations designed | **Ingested organizational knowledge** so power analysis becomes measurable instead of rhetorical |
+
+---
+
+## 🎯 The ambition
 
 The image says it plainly: **The Hive is the future. Making datacenters obsolete.**
 
-a local system can verify, remember, and improve without a datacenter behind every answer. The long-term aim is a sovereign intelligence that owns its own memory, shows its work, and gets better while you sleep.
+The measured claim is smaller and harder: **a local system that peaks at 41.6 MB across its heaviest measured workload — against a 320 MB ceiling enforced by a test — can verify, remember, repair, and improve itself, and can tell you exactly how much of what it knows is still unproven.**
+
+The point is not a brighter demo. It is a smarter tomorrow that can show its work.
 
 **TheHive is early. The gates are real. The numbers above are measured.**
+
+---
+
+<p align="center">
+  <sub>🐝 TheHive · local-first sovereign intelligence · every claim traceable to the check that admitted it</sub>
+</p>
