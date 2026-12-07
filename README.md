@@ -28,8 +28,6 @@
 
 ## 💛 Support development
 
-Support continued development:
-
 - **Cash App:** `$AncientMystic144`
 - **Monero (XMR):** `44FeV38E1xVV87EaynuNkxcBpmi2G5kSE5n1wPSYjezD87MwsPckBs7SvwJmTRJ15rA3TDYSLPTpY7jyzdVTu9Sv9mtoHpi`
 
