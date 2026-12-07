@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/runtime-local_first-0e7490?style=for-the-badge" alt="local first runtime">
   <img src="https://img.shields.io/badge/LLM-not%20in%20the%20thinking%20loop-6f42c1?style=for-the-badge" alt="LLM not in the thinking loop">
   <img src="https://img.shields.io/badge/peak%20memory-41.6%20MB-1f883d?style=for-the-badge" alt="41.6 MB peak memory">
-  <img src="https://img.shields.io/badge/ledger-hash--chained%20%C2%B7%20104K%20rows-555555?style=for-the-badge" alt="hash-chained ledger">
+  <img src="https://img.shields.io/badge/ledger-hash--chained%20%C2%B7%20105%2C803%20rows-555555?style=for-the-badge" alt="hash-chained ledger, 105,803 rows">
   <img src="https://img.shields.io/badge/formula%20topics-156%20checked%20%2B%2026%20labelled-1f883d?style=for-the-badge" alt="156 formula checks, 26 of them labelled identity or definitional">
 </p>
 
@@ -132,9 +132,6 @@ The result is deliberately **conservative at the point of commitment** and **agg
 The Hive is a self-running learning system: a small hive of AI agents supervised by one queen. The workers go out and find information — from web pages, feeds, chat, local documents, and their own experiments — but they are never allowed to simply declare something true. They hand their findings to the queen over a queue, like interns submitting reports for review.
 
 The queen accepts a finding only if it can be **justified**. Where a claim is executable, it is proven by running it: the arithmetic evaluates, the code passes its tests. Where a claim cannot be executed, it is **scored rather than counted** — the system computes a posterior from how independently sourced it really is, what kind of statement it is (measurement, projection, prescription, or operational rule), whether it can be checked by computation at all, whether earlier records agree or conflict with it, and whether it teaches the hive something it does not already know. Acceptance happens when that posterior clears a threshold **derived from the hive's own cost asymmetry**, not when a fixed number of citations shows up.
-
-> [!NOTE]
-> An earlier version of this README described corroboration as "at least two independent sources." That rule was measured rather than assumed, and it failed: **273 of 706 sampled promotions had both "independent" anchors tracing back to one source**, and 304 had no recoverable lineage at all. The counting gate is being retired in favour of the computed justification above. Today the calculus runs on every promotion and its verdict is recorded alongside the old one, so the replacement can be judged on evidence rather than on assertion.
 
 Everything the queen accepts is written into a **hash-chained, append-only ledger** — a lab notebook where every entry is traceable, every change is reversible through a recorded rollback, and any edit to the record is detectable. The honest word is **tamper-evident**: a chain proves that something was altered, and the gates, snapshots, and audit passes are what make that proof useful. Nothing enters the book unverified, nothing hides what happened before it, and every decision is logged.
 
@@ -422,9 +419,28 @@ The system was asked to grade one representative formula per topic across a 156-
 | Interdisciplinary | 10 | 10 | 0 |
 | **Total** | **156** | **156** | **0** |
 
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-formula-comb.gif" width="1180" alt="156 gold hexagons arranged in fourteen rows, one per topic formula check, all passing">
+</p>
+
+<p align="center"><sub>
+One hexagon per check in the table above, grouped by domain, read from
+`topic-formula-results.json` rather than from this table: 156 checks, 156 passed, 0 failed.
+A failing check would show as a red count on its own row.
+</sub></p>
+
+<details>
+<summary><b>Static version of the comb</b></summary>
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-formula-comb.png" width="1180" alt="Static 156-hexagon comb grouped by fourteen domains">
+</p>
+
+</details>
+
 **What a PASS means, stated exactly:** the formula expression evaluated to the recorded expected value under a deterministic check with fixed inputs. It verifies formula evaluation — not full subject coverage, and not every formula in a field.
 
-**And the split, because a summary number invites a misreading.** These counts are generated from the table by a parser, not counted by hand — an earlier version of this document said "144 rows", which was wrong, and the mistake was a parser that dropped every row containing an escaped pipe (`sum(deg(v)) = 2|E|`). The table contains **156 rows**.
+**And the split, because a summary number invites a misreading.** These counts are generated from the table by a parser, not counted by hand. The table contains **156 rows**.
 
 | Category | Rows | The rule that puts a row here | What it proves |
 |---|---:|---|---|
@@ -745,11 +761,53 @@ The Hive's taxonomy is built on real structure, computed by the system and re-ve
 | **Moonshine**: first nontrivial graded dimension **196,884 = 1 + 196,883** | ✅ verified as a decomposition |
 | **Leech lattice kissing number 196,560 = 819 × 240** | ✅ verified — the E8 shell and the Leech lattice meet |
 | **432 = 2⁴·3³** (a {2,3}-smooth tuning basis) vs **440 = 2³·5·11** | ✅ factorization computed; 432 sits in the subgroup the design uses |
-| The **mod-9 doubling hexad [1, 2, 4, 8, 7, 5]** and its cycle length | ✅ computed. Its length is 6; the base-dependence is measured and reported (length 10 in base 12, length 4 in base 16) |
+| The **mod-9 doubling hexad [1, 2, 4, 8, 7, 5]** and its cycle length | ✅ computed. Its length is 6 — the multiplicative order of 2 mod 9. The base-dependence is measured the same way: order of 2 mod 11 = 10 for base 12, order of 2 mod 15 = 4 for base 16. The modulus is base − 1, since 2 is not invertible modulo an even base |
 | Second shell per sphere = **240**, matching the E8 kissing number and the Eisenstein E₄ coefficient | ✅ two independent routes agree |
 | Off-lattice assignments are **refused with a named reason** | ✅ pinned |
 
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-e8-roots.gif" width="1180" alt="The 240 roots of E8 projected onto the Coxeter plane: 112 gold points from D8 and 128 purple points from the half-spin coset, arranged in eight concentric orbits of thirty">
+</p>
+
+<p align="center"><sub>
+Gold = the 112 D₈ roots, purple = the 128 half-shift roots, so **112 + 128 = 240** is
+visible rather than asserted. The animation rocks the projection by exactly 12° and back:
+that is the Coxeter element of order 30 mapping the root set onto itself, measured at a
+maximum point displacement of 1.2 × 10⁻¹⁵. Every number in the panel is read from
+`core/lattice.py` at render time.
+</sub></p>
+
+<details>
+<summary><b>Static version of the root projection</b></summary>
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-e8-roots.png" width="1180" alt="Static projection of the 240 E8 roots with the receipts panel">
+</p>
+
+</details>
+
 **Where the nine spheres come from.** They are the owner's design, stated as design. The lattice is E8; the axes are a lattice of spheres over topics and subjects; each sphere is mapped through the **enneagram spine** built from that topic's subject matter. Nine is therefore not something the system inferred from the root count and it does not need to be - it is the structure the taxonomy was designed on, the same way a coordinate system is chosen rather than discovered. What the system *does* do is measure how well that structure performs: sphere occupancy, the share held by the most crowded sphere, entropy against the log₂(9) ceiling, how many distinct signatures actually exist, effective sphere count — and it **refuses a mapping that has gone degenerate, naming the reason**. A chosen structure that is audited against its own quality metrics is a stronger claim than an unmeasured one, and it is the claim being made here.
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-spine.gif" width="1180" alt="Nine-point spine: gold edges trace the mod-9 doubling hexad 1-2-4-8-7-5, teal edges trace the 3-6-9 triangle, and each node's area is the number of live topics mapped to that sphere">
+</p>
+
+<p align="center"><sub>
+The nine points are the design's; **the edges are arithmetic**. Gold = the doubling hexad
+`1→2→4→8→7→5` (mod 9), teal = the fixed-point triangle `3-6-9`. Node area is live topic
+occupancy from `taxonomy.json`. The identity the module verifies —
+`9 spheres × 26 root contacts + 6 hexad residue = 240` — is why the hexad is a ring of
+gates rather than a tenth sphere.
+</sub></p>
+
+<details>
+<summary><b>Static version of the spine</b></summary>
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-spine.png" width="1180" alt="Static nine-point spine with the doubling hexad, the 3-6-9 triangle, shell packing and measured occupancy">
+</p>
+
+</details>
 
 ---
 
@@ -855,18 +913,18 @@ The Hive was asked to measure its own knowledge base, and it reported what it fo
 
 | Finding | Measurement |
 |---|---|
-| Promotions that were **records incapable of being true or false** | **1,651 of 2,325 (71.0%)** — flagged append-only, never deleted |
-| Facts with **no authoritative source in the store** | **1,899 of 3,075 (61.8%)** |
+| Promotions that were **records incapable of being true or false** | **1,651 of 2,325 (71.0%)** at that audit pass — flagged append-only, never deleted |
+| Facts with **no authoritative source in the store** | **1,899 of 3,075 (61.8%)** at that audit pass |
 | Facts resting on exactly one ground | 1,173 (38.1%) |
 | Consensus promotions where **two "independent" anchors traced to one source** | **273 of 706 (38.7%)** |
 | Consensus promotions with **no recoverable lineage at all** | 304 of 706 (43.1%) |
 | Past decisions that **would change** under the new calculus | **236 of 360 sampled (65.6%)** |
 | Its own primary-source intake was mostly **file headers**, not content | **9,745 of 9,766 (99.8%)** |
 | Claims the system has ever **retracted** | **0** — which is why self-evaluation had to be built before it could be measured |
-| Held claims ever **promoted after re-examination** | **None.** 8,799 of 8,866 decisions have never been revisited, and the loop has not run since 2026-09-29 |
+| Held claims ever **promoted after re-examination** | **None in the live store.** 67 of 8,916 queue decisions have been re-examined once (last on 2026-11-07); all 67 are still `verified`, none promoted. No quarantine row has ever been re-examined — `recheck_count = 0` on all 112,695. **The mechanism does close in a controlled pass:** on a scratch copy of the live corpus, one cold-case review pass claimed 120 candidates and resolved them — **2 promoted, 32 marked dead, 86 held**, with quarantine statuses actually changing (`bridged 15 · dead 32 · held 13`) |
 
 > [!CAUTION]
-> **The obvious challenge, answered directly:** is the 1-in-100 cold-window promotion rate *conservatism* or a *stuck gate*? Today we cannot prove it is conservatism, because **the re-examination path that would promote a held claim once evidence arrives has never been observed to do so.** The mechanism exists, is tested in isolation, and is wired into the queen's cold-case review — but on the live store it has produced no re-verifications. Held claims are currently held indefinitely. That is a real limitation of the present system, not a hypothetical one, and it is the reason the recheck loop is next on the roadmap rather than optional.
+> **The obvious challenge, answered directly:** is the 1-in-100 cold-window promotion rate *conservatism* or a *stuck gate*? Today we cannot prove it is conservatism, because **the re-examination path that would promote a held claim once evidence arrives has not yet changed a verdict.** The mechanism exists, is tested in isolation, and is wired into the queen's cold-case review — on the live store it has re-examined 67 decisions and promoted none of them. Held claims are currently held indefinitely. That is a real limitation of the present system, not a hypothetical one, and it is the reason the recheck loop is next on the roadmap rather than optional.
 
 > [!IMPORTANT]
 > These numbers are not a weakness of the report. They are the point. A knowledge system that cannot tell you how much of its knowledge is ungrounded is not conservative — it is **blind**. The Hive measures its own epistemic debt, writes it down, flags it in the store, and uses it to decide what to investigate next. Every one of these findings was produced by the system's own test harness, and every correction is recorded in an append-only history rather than quietly edited.
@@ -878,36 +936,58 @@ The Hive was asked to measure its own knowledge base, and it reported what it fo
 Read directly from the running store at measurement time. These describe **state**, not capacity.
 
 <details>
-<summary><b>Show live-state counts (snapshot 2026-12-05)</b></summary>
+<summary><b>Show live-state counts (census 2026-12-06T18:50Z)</b></summary>
 
-> **Read this with the dormancy caveat.** These counts are a snapshot of a **store that is not
-> running**: the promotion loop last ticked on **2026-09-29**, and 8,799 of the 8,866 decisions here
-> have never been revisited. Large numbers below describe accumulated history, not current activity.
+> **How these were taken.** Every number is a `COUNT(*)` against the live stores opened
+> read-only, by `test-results/viz-snapshot.py` and `test-results/viz-distributions.py`.
+> The promotion loop was last active on **2026-12-06** (last promoted row
+> `2026-12-06T03:29:01`, 1,506 ledger rows written that day), so this is a running store,
+> not an archived one.
 
 | Store | Count |
 |---|---:|
-| Facts | 3,075 |
-| Queue rows | 8,866 |
-| — promoted | 2,325 |
-| — verified | 4,680 |
-| — rejected | 1,861 |
-| **Ledger entries (hash-chained)** | **104,297** |
-| Quarantine rows | 112,441 |
-| — machine-held | 112,440 |
+| Facts | 3,083 |
+| Queue rows | 8,916 |
+| — promoted | 2,333 |
+| — verified | 4,710 |
+| — rejected | 1,873 |
+| **Ledger entries (hash-chained)** | **105,803** |
+| Quarantine rows | 112,695 |
+| — machine-held | 112,694 |
 | — human-held | 1 |
 | Correlations | 2,637 |
 | Correlation observations (append-only) | 4,775 |
 | Duplicate links | 1,986 |
 | Fact flags (non-claims, contentless) | 2,210 |
-| **Source roots recorded** | 2,779 |
-| **Claim provenance rows** | 4,054 |
+| **Source roots recorded** | 2,787 |
+| **Claim provenance rows** | 4,062 |
+| **Recorded lineage rows** | 12,992 |
 | Citation edges | 2,418 |
-| Epistemic classifications | 3,085 |
-| Claim index rows | 7,911 |
+| Epistemic classifications | 3,093 |
+| Claim index rows | 7,922 |
+| Oracle hypothesis queue | 250,333 |
+| Oracle receipts | 355 |
 
 </details>
 
-The large quarantine counts are not failures. They are the **visible cost of keeping unverified material out of durable memory** — 112,441 quarantined against 3,075 admitted. They are also, plainly, the counts of a system that has not been learning for the last two months: the queue holds **0 pending rows** and the daemon is not running. Throughput claims are not available for that reason, and no throughput claim is made here.
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-gate-decisions.gif" width="1180" alt="Donut of 8,916 queue dispositions: 52.83% verified, 26.17% promoted, 21.01% rejected">
+</p>
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-memory-scale.png" width="1180" alt="Bars on a log axis: 112,695 held in quarantine, 8,916 reached the gate, 3,083 durable facts">
+</p>
+
+<details>
+<summary><b>Static version of the gate dispositions</b></summary>
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-gate-decisions.png" width="1180" alt="Static donut of 8,916 queue dispositions">
+</p>
+
+</details>
+
+The large quarantine counts are not failures. They are the **visible cost of keeping unverified material out of durable memory** — 112,695 quarantined against 3,083 admitted, which is 36.6 held rows for every fact. Every queue row carries a terminal status, and 67 of 8,916 have been re-examined once. No throughput claim is made from a snapshot.
 
 **Footprint** (measured against a pinned 320 MB ceiling enforced by a test):
 
