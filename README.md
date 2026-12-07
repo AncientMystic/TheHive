@@ -28,6 +28,8 @@
 
 ## 💛 Support development
 
+Support continued development:
+
 - **Cash App:** `$AncientMystic144`
 - **Monero (XMR):** `44FeV38E1xVV87EaynuNkxcBpmi2G5kSE5n1wPSYjezD87MwsPckBs7SvwJmTRJ15rA3TDYSLPTpY7jyzdVTu9Sv9mtoHpi`
 
@@ -56,6 +58,7 @@ below rather than presented as though they were one click away.
 <summary><b>📖 Contents</b></summary>
 
 - [The one-paragraph version](#-the-one-paragraph-version)
+- [The ascent: 240 spines, one ceiling](#the-ascent-240-spines-one-ceiling)
 - [Why TheHive exists](#-why-thehive-exists)
 - [What the Hive is](#-what-the-hive-is)
 - [How the Hive handles data](#-how-the-hive-handles-data)
@@ -155,6 +158,69 @@ The result is a system that slowly and safely accumulates knowledge it can **sho
 
 ---
 
+### 🌀 The fold: 240 roots, one destination
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-fold.gif" width="1180" alt="A field of 240 points folding step by step onto a single highlighted destination, leaving gold trails as each point is reflected across the walls of the E8 arrangement">
+</p>
+
+**What you are looking at.** The faint field of dots is the 240 roots of E8, projected onto
+the plane in which the Coxeter element acts as a rotation of exactly 12°. It is the space,
+not an object in it. The thin gold lines are the eight walls of the arrangement — the mirrors
+the system reflects in. Each bright dot is one of the 240 positions. At every step a position
+is reflected in the lowest-index wall it pairs negatively with, and the gold threads are the
+paths already taken.
+
+This is `core/spine.py` running on all 240 roots, not an illustration of it. Measured:
+
+| | result |
+|---|---|
+| starting positions | **240 distinct** |
+| ending positions | **1** |
+| the terminal bearing | `(1, 1, 0, 0, 0, 0, 0, 0)` — the unique dominant root |
+| wall crossings per path | **1 … 57** |
+| paths that start already dominant | **1** |
+| the rule | lowest-index negative wall first, every time |
+
+**Why it matters.**
+
+1. **A position is forced, not chosen.** The path is determined by the geometry, so the same
+   claim always produces the same spine. That is what makes a lattice position usable as an
+   *address*: two claims about the same thing land in the same place because the arithmetic
+   puts them there, not because a classifier guessed they were similar. It is also why the
+   system can say a claim is *not in the lattice at all* — a point outside E8 has no bearing,
+   so it gets no spine, and the refusal is reported with its reason instead of being snapped
+   to the nearest free slot. Snapping to the nearest slot is exactly the failure mode that
+   once let a shared word pass as a citation.
+2. **Termination is arithmetic, not hope.** The reduction cannot wander, because a bounded
+   quantity — the inner product with the Weyl vector ρ — strictly increases at every step.
+   The system can promise that a position resolves, and it can bound the work: no path across
+   the root system takes more than 57 crossings.
+3. **Gates are physical, not decorative.** Each step is a crossing of an arrangement wall.
+   That is what the design means by a gate: a cross-section point the path actually crossed.
+   The six gate positions in the enneagram spine are the residue of the sphere packing —
+   `240 = 9 × 26 + 6` — so the gate set is derived from the lattice rather than declared on
+   it.
+
+<details>
+<summary><b>Static version of the fold</b></summary>
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-fold.png" width="1180" alt="Static version of the fold with all 240 trails drawn and the legend and measured-facts panel">
+</p>
+
+</details>
+
+> [!NOTE]
+> **Scope, stated honestly.** The 57-crossing bound and the "all 240 reach one point" result
+> are measured over the 240 roots of E8. Arbitrary lattice points at deeper shells, and points
+> outside the root system, are outside that measurement and are not claimed here. The module's
+> first termination proof was wrong: it asserted that the sum of simple-root pairings strictly
+> increases each step, and for the root `(-1, -1, 0, 0, 0, 0, 0, 0)` that sum went 0 → 0. The
+> quantity that genuinely increases is ⟨v, ρ⟩, which is what the ascent figure in the
+> mathematics section plots.
+
+
 ## 🏛️ How it works
 
 <p align="center">
@@ -188,8 +254,8 @@ The result is a system that slowly and safely accumulates knowledge it can **sho
 
 > The animation is a **figure**, not a measurement. Every gate it shows is evaluated separately in the results below, and the two feedback paths are the behaviour that separates this from a pipeline that throws its rejects away: held material comes back to the verifiers, and durable memory decides what the next tick investigates.
 
-
 > [!NOTE]
+
 ### 👷 Workers propose
 
 Thirteen worker classes explore different kinds of work. They scan local documents, inboxes, feeds, web material, code, and their own generated experiments. A large question can be split into smaller tasks and handed to other workers, then merged back.
@@ -803,6 +869,45 @@ gates rather than a tenth sphere.
 
 <p align="center">
   <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-spine.png" width="1180" alt="Static nine-point spine with the doubling hexad, the 3-6-9 triangle, shell packing and measured occupancy">
+</p>
+
+</details>
+
+### The ascent: 240 spines, one ceiling
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-ascent.gif" width="1180" alt="Two hundred and forty curves, one for each root of E8, each rising monotonically and all landing on the same ceiling line at 29; on the right, the longest walk drawn as a braid of crossings over eight gate lanes">
+</p>
+
+**What this one shows that the fold does not.** The fold shows *where* the positions go.
+The ascent shows *why they must get there*. Each curve plots ⟨v, ρ⟩ — the inner product with
+the Weyl vector ρ — against step number, for one of the 240 roots. Measured over all 240
+walks:
+
+| | measured |
+|---|---|
+| ⟨v, ρ⟩ strictly increases at every step | **true on all 240 walks**, minimum increment **1.0** |
+| where all 240 end | **29.0**, and 29 = **h − 1** for Coxeter number h = 30 |
+| starting values | −29 … +29 |
+| path lengths | 0 … 57 steps |
+| greedy length vs the wall lower bound | **equal on every one of the 240 roots** |
+
+A bounded quantity that rises by at least 1 on every step cannot run forever. That is the
+termination guarantee, drawn as 240 curves that all reach the same line — and the right-hand
+panel is the longest of them read as a sequence of wall crossings, which is the gate traffic
+the spine actually generates.
+
+The second fact in the table is the one worth pausing on. Minimality was measured, not
+assumed: the simple rule "reflect in the lowest-index negative wall" produced a path exactly
+as short as the lower bound on **all 240** roots, with a maximum of 57 crossings against a
+bound that could have reached 120. A cheap deterministic rule, performing at the theoretical
+optimum on the entire root system, is a result rather than a design claim.
+
+<details>
+<summary><b>Static version of the ascent</b></summary>
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-ascent.png" width="1180" alt="Static version of the 240-spine ascent figure with the wall-crossing braid">
 </p>
 
 </details>
