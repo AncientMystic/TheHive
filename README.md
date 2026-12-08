@@ -58,6 +58,7 @@ below rather than presented as though they were one click away.
 <summary><b>📖 Contents</b></summary>
 
 - [The one-paragraph version](#-the-one-paragraph-version)
+- [The lattice](#-the-lattice)
 - [The ascent: 240 spines, one ceiling](#the-ascent-240-spines-one-ceiling)
 - [Why TheHive exists](#-why-thehive-exists)
 - [What the Hive is](#-what-the-hive-is)
@@ -96,6 +97,27 @@ TheHive talks to you in plain English, delegates real work, and answers from wha
 Conversation is a **first-class interface** to the hive. It is not how the hive decides what it knows. It runs on local hardware, keeps an LLM **out of its thinking loop**, and treats knowledge as something *earned* rather than generated.
 
 Every action is logged. Every move is reversible. Every consequence is measured. Nothing is forgiven into fact.
+
+---
+
+## 🌀 The lattice
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-lattice-3d.gif" width="1120" alt="Two hundred and forty gold spheres, close-packed in a rotating three-dimensional projection of the E8 root system, each of the nearest spheres carrying its own enneagram whose chords fire one at a time, while a cyan wave propagates outward through the connections between spheres and a live instrument panel reads out counts on the left">
+</p>
+
+**This is the structure the rest of the page describes, drawn from the code that computes it.** Nothing in the animation is decorative.
+
+- **The spheres are the 240 roots of E8**, constructed by `core/lattice.py` as D₈ ∪ the half-spin coset (112 + 128), placed in three dimensions using two invariant planes of the same module's Coxeter element: the screen from the 12° plane, depth from the 84° plane. Measured in this render: **240 distinct points, 63 distinct radii**, and `C³⁰ = I`.
+- **The filaments are real adjacency only.** A line is drawn between two spheres exactly when those roots pair at 60°, i.e. `(α . β) = 1`. That is 6,720 edges, 56 neighbours per root. There are no decorative connections in this figure.
+- **Each sphere carries its own enneagram** — the mod-9 doubling hexad `1-2-4-8-7-5` and the `3-6-9` triangle, read out of `core/spine.py sphere_catalog(3)` rather than hard-coded. Chords fire one at a time, each sphere on a different phase, because the spine is a mapping *per sphere*: it is not one pattern stamped over the whole lattice.
+- **The travelling cyan wave is a real traversal.** Breadth-first over that root graph from the highest root gives shells **1 → 56 → 182 → 1**, a diameter of 3, with **1,680** edges crossing between adjacent shells. That is what the wave is lighting.
+- **The panel is live telemetry.** Connection flux counts the lit edges per frame; shell resonance counts lit spheres per census label against the taxonomy's 602 topics; the chain strip prints real consecutive ledger rows with their `prev_hash`, and 39 of 39 sampled adjacent hashes match; the dial tracks the rotation against Coxeter order 30.
+
+**Why the loop is a half turn.** The projected cloud is invariant under a 180° yaw — measured, all 240 points land on points of the same cloud — so the animation closes exactly at 180° rather than repeating the same geometry twice for a full 360°. That is also what buys the frame count: 210 frames at 24 fps, 5.3 px of rim motion per frame, so it glides instead of stepping.
+
+> [!NOTE]
+> **What this figure does not claim.** The dark well at the centre is real geometry, not an unfinished area: no root projects within 0.20 lattice units of the viewing axis (30 within 0.30), so looking along the depth axis you see straight through the lattice. Sphere shading, glow, camera distance and the way glyph size tracks occupancy are rendering choices.
 
 ---
 
@@ -177,7 +199,8 @@ This is `core/spine.py` running on all 240 roots, not an illustration of it. Mea
 |---|---|
 | starting positions | **240 distinct** |
 | ending positions | **1** |
-| the terminal bearing | `(1, 1, 0, 0, 0, 0, 0, 0)` — the unique dominant root |
+| the terminal point, in the standard basis | `(1, 1, 0, 0, 0, 0, 0, 0)` — a root of the constructed E8, already dominant (pairings `0 0 0 0 0 0 1 0`, 0 steps) |
+| its **bearing** in the simple-root basis | `(4, 3, 6, 5, 4, 3, 2, 2)` — height **29 = h − 1**: the highest root |
 | wall crossings per path | **1 … 57** |
 | paths that start already dominant | **1** |
 | the rule | lowest-index negative wall first, every time |
@@ -1039,12 +1062,12 @@ The Hive was asked to measure its own knowledge base, and it reported what it fo
 Read directly from the running store at measurement time. These describe **state**, not capacity.
 
 <details>
-<summary><b>Show live-state counts (census 2026-12-06T18:50Z)</b></summary>
+<summary><b>Show live-state counts (census 2026-12-06)</b></summary>
 
 > **How these were taken.** Every number is a `COUNT(*)` against the live stores opened
 > read-only, by `test-results/viz-snapshot.py` and `test-results/viz-distributions.py`.
 > The promotion loop was last active on **2026-12-06** (last promoted row
-> `2026-12-06T03:29:01`, 1,506 ledger rows written that day), so this is a running store,
+> `2026-12-06`, 1,506 ledger rows written that day), so this is a running store,
 > not an archived one.
 
 | Store | Count |
