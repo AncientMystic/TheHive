@@ -59,6 +59,7 @@ below rather than presented as though they were one click away.
 
 - [The one-paragraph version](#-the-one-paragraph-version)
 - [The lattice](#-the-lattice)
+- [The convergence](#-the-convergence)
 - [The ascent: 240 spines, one ceiling](#the-ascent-240-spines-one-ceiling)
 - [Why TheHive exists](#-why-thehive-exists)
 - [What the Hive is](#-what-the-hive-is)
@@ -118,6 +119,25 @@ Every action is logged. Every move is reversible. Every consequence is measured.
 
 > [!NOTE]
 > **What this figure does not claim.** The dark well at the centre is real geometry, not an unfinished area: no root projects within 0.20 lattice units of the viewing axis (30 within 0.30), so looking along the depth axis you see straight through the lattice. Sphere shading, glow, camera distance and the way glyph size tracks occupancy are rendering choices.
+
+---
+
+## 🌊 The convergence
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-convergence.gif" width="1120" alt="Three lanes of luminous filaments in cyan, gold and magenta fanning out from columns of binary digits, narrowing through a bright vertical aperture in the centre, then expanding again into a wall of hash strings on the right while fragments of those hashes drift outward and fade">
+</p>
+
+**The lattice is the framework. This is what happens to a claim inside it.** The same rule applies here: nothing in the figure is decorative, and the shape of it comes from the pipeline rather than from a designer's taste.
+
+- **The three lanes are the gate's real dispositions.** Cyan is verified (4,710), gold is promoted (2,333), magenta is rejected (1,873). Strand counts are proportional to those numbers — one strand per 20 rows — so the visual weight of each lane is the store's weight, not an artistic balance.
+- **The left edge is raw content dissolving.** Columns of `0`s and `1`s sit at the margin and fade as they move right, and the strands begin *inside* them. The identifiers printed under them are real `src_root` values from `citation_edges`.
+- **The pinch in the middle is the gate.** Each lane enters through its own band of one narrow aperture. Measured from the geometry: the bundle is 750 px tall at its widest and **241 px at the gate — a 3.11× squeeze**. The label on it is β\* = **0.8109** (odds 2.25), computed by `decision_threshold()` from the cost asymmetry between a false promotion and a false rejection. It was derived, not chosen.
+- **The wall on the right is the ledger.** 44 consecutive real rows from `ledger.db`, printed as their actual hashes. **43 of 43 adjacent `prev_hash` links verified**, each one a glowing node at the column's edge. Fragments spawn exactly where the light lands and burn out before they reach the settled column.
+- **The glow is density, not a filter.** 444 hair-thin strands are drawn at low alpha into an accumulation buffer; where they overlap, brightness adds. Three bloom scales are added back, then a Reinhard soft-knee curve rolls the highlights off so cores brighten **without the colour clipping away**. That is why overlapping streams read as light rather than as blurred lines.
+
+> [!NOTE]
+> **What this figure does not claim.** It is a schematic of the pipeline's *shape*, not a measurement of throughput: the strands are a fixed proportional reduction of real counts, not one strand per claim, and the motion is a continuous flow rather than a replay of one specific run. Lane colours are a rendering choice; the numbers behind them are not.
 
 ---
 
