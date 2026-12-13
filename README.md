@@ -60,6 +60,7 @@ below rather than presented as though they were one click away.
 - [The one-paragraph version](#-the-one-paragraph-version)
 - [The lattice](#-the-lattice)
 - [The convergence](#-the-convergence)
+- [Two ways it answers](#-two-ways-it-answers)
 - [The ascent: 240 spines, one ceiling](#the-ascent-240-spines-one-ceiling)
 - [Why TheHive exists](#-why-thehive-exists)
 - [What the Hive is](#-what-the-hive-is)
@@ -138,6 +139,34 @@ Every action is logged. Every move is reversible. Every consequence is measured.
 
 > [!NOTE]
 > **What this figure does not claim.** It is a schematic of the pipeline's *shape*, not a measurement of throughput: the strands are a fixed proportional reduction of real counts, not one strand per claim, and the motion is a continuous flow rather than a replay of one specific run. Lane colours are a rendering choice; the numbers behind them are not.
+
+---
+
+## 💬 Two ways it answers
+
+Two demonstrations, kept deliberately apart. The first is the hive answering from what it already holds. The second is a served language model answering the same kind of question. They certify **different things**, and one figure showing both would let a fluent paragraph be read as knowledge.
+
+### 1. The hive answers — cyan
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-chat-hive.png" width="1120" alt="The same panel, complete: six questions with their cyan answers and citation chips reading fact 2882 and fact 2879, and a footer reading no model call, record ids, 0.002 to 0.906 seconds, 15 of 15">
+</p>
+
+- **The engine is `core/answers.py::_synth_core`.** An intent is dispatched, then a deterministic synthesizer answers. No model call, no network, no generation.
+- **`101 * 99 - 100 * 100 = -1`, `1 + 56 + 182 + 1 = 240`, `2 + 3 * 4 = 14`.** These are evaluated through `core/verifiers._safe_eval` — the same AST gate the verified queue uses — and the precedence case shows real operator precedence rather than left-to-right addition.
+- **The last two rows are recall, not composition.** The hive returns a record it already holds and prints its id: `fact#2882`, `fact#2879`. The `[geonames]` provenance tag was stripped from the picture for legibility; the citation chip carries the same information.
+- **Latencies are measured durations from the run**, 0.002 s to 0.906 s. Arithmetic costs microseconds. A lookup scans the fact store and costs a few tenths of a second — that cost is printed rather than hidden.
+- **15 of 15 questions in this batch were checked against independently computed answers** before any of them were allowed into a figure.
+
+### 2. The oracle middleware answers — gold
+
+<p align="center">
+  <img src="https://github.com/AncientMystic/TheHive/blob/main/images/thehive-chat-oracle.png" width="1120" alt="The same panel complete: five questions with gold prose answers, each carrying a model chip and a duration from 4.0 to 9.2 seconds, and a footer reading chat completions, grounding none, 3.4 to 9.2 seconds, temperature 0">
+</p>
+
+- **The engine is `core/oracle.py::chat_complete_chain`** against an OpenAI-compatible endpoint at temperature 0, model `lfm-3-coder-claude-distill`. It is a served model, and the panel says so in its own header.
+- **These are questions the hive holds no stored answer to** — whether a corroboration rule applies to something proven by computation, and a real defect in a line of code. The corrected line `return a * abs(1.0 - t) ** 2.1` is right, and so is the stated reason: a negative base raised to a fractional exponent has no real value.
+- **Latencies 3.4 s to 9.2 s. Grounding: none.** Nothing in this panel passed a verifier, and nothing in it cites a record. It is reasoning, not knowledge.
 
 ---
 
